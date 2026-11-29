@@ -199,6 +199,11 @@
 .rule-box[data-state="fail"]{background:#fff1f2;border-color:#fda4af}
 .rule-box[data-state="na"]{background:#f3f4f6;border-color:#e5e7eb}
 .rule-box.rule-locked{background:#f3f4f6!important;border-color:#d1d5db!important}
+.rule-box.rule-auto{background:#f8fafc;border-color:#e2e8f0;border-style:dashed}
+.rule-auto-h{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.rule-auto .rule-dot{width:8px;height:8px;border-radius:999px;flex-shrink:0;background:#cbd5e1}
+.rule-auto .rule-name{font-size:14px;font-weight:800;color:#94a3b8}
+.rule-auto-pill{display:flex;align-items:center;justify-content:center;min-height:40px;padding:4px 8px;border-radius:12px;background:#eef2f6;color:#64748b;font-size:12.5px;font-weight:800;text-align:center;line-height:1.3}
 .rule-box[data-state="pass"] .rule-dot{background:#10b981}
 .rule-box[data-state="fail"] .rule-dot{background:#f43f5e}
 .rule-box[data-state="pending"] .rule-dot{background:#fbbf24}
@@ -3028,7 +3033,20 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     let currentTeacherAuth = "";
     let currentDisciplineAuth = "";
 
-    const ruleItems = ['การปักชื่อ','เลขประจำตัว','กระโปรง/กางเกง','เข็มตราโรงเรียน','จุดระดับชั้น','เข็มขัดตราโรงเรียน','ถุงเท้า','ผม','สีผม','เล็บ','โบว์','ชื่อชุดพละ','ชื่อชุดวิถีพุทธ','หนวดเครา'];
+    const ruleItems = ['การปักชื่อ','เลขประจำตัว','กระโปรง/กางเกง','เข็มตราโรงเรียน','จุดระดับชั้น','เข็มขัดตราโรงเรียน','ถุงเท้า','ผม','สีผม','เล็บ','โบว์','ชื่อชุดพละ','ชื่อชุดวิถีพุทธ','หนวดเครา','ผ้าผูกคอลูกเสือ'];
+    // ข้อที่ "ไม่ต้องตรวจ" อัตโนมัติ (ตรงกับ oomsin.rule_na ในฐานข้อมูล แพตช์ 16)
+    //   ผ้าผูกคอลูกเสือ = ตรวจเฉพาะ ม.6 (ห้องอื่นซ่อนไว้) · โบว์ = ไม่ตรวจนักเรียนชาย · หนวดเครา = ไม่ตรวจนักเรียนหญิง
+    const SCARF_RULE = 'ผ้าผูกคอลูกเสือ';
+    const isMaleName = (n) => /^\s*(นาย|เด็กชาย|ด\.ช\.)/.test(n || '');
+    const isFemaleName = (n) => /^\s*(นางสาว|นาง|เด็กหญิง|ด\.ญ\.|น\.ส\.)/.test(n || '');
+    const isM6Class = (c) => /^ม\.?\s*6/.test(String(c || '').trim());
+    function ruleNA(rule, cls, name) { return rule === SCARF_RULE ? !isM6Class(cls) : rule === 'โบว์' ? isMaleName(name) : rule === 'หนวดเครา' ? isFemaleName(name) : false; }
+    function ruleHidden(rule, cls) { return rule === SCARF_RULE && !isM6Class(cls); }
+    function ruleAutoHtml(rule, radName, name) {
+      const why = rule === 'โบว์' ? 'นักเรียนชาย' : rule === 'หนวดเครา' ? 'นักเรียนหญิง' : '';
+      return `<div class="rule-box rule-auto rounded-2xl border p-3" data-state="na"><div class="rule-auto-h"><span class="rule-dot"></span><span class="rule-name">${rule}</span></div><div class="rule-auto-pill">– ไม่ต้องตรวจ · อัตโนมัติ${why ? ' (' + why + ')' : ''}</div><input type="radio" name="${radName}" value="ไม่ต้องใส่" checked hidden></div>`;
+    }
+    const ruleHiddenInput = (radName) => `<input type="radio" name="${radName}" value="ไม่ต้องใส่" checked hidden>`;
     const ALL_CLASSES = ['ม.4/1','ม.4/2','ม.4/3','ม.4/4','ม.5/1','ม.5/2','ม.5/3','ม.5/4','ม.6/1','ม.6/2','ม.6/3','ม.6/4'];
 
     // เรียงเดือนใหม่: เดือนปัจจุบัน "ล่าสุด" จะขึ้นก่อนเสมอ แล้วไล่ย้อนกลับ (เดือนที่ผ่าน/ตรวจไปแล้วจะอยู่ถัดลงมา)
@@ -3896,16 +3914,13 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
           <span class="inline-flex items-center gap-1 bg-${scoreColor}-50 text-${scoreColor}-700 border border-${scoreColor}-100 px-2.5 py-1 rounded-full font-extrabold whitespace-nowrap">⭐ พฤติกรรม <b class="tabular">${sum.conductScore}</b></span>
         </div>`;
         let rulesHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">`;
+        const sCls = student.className || currentClass;
         ruleItems.forEach((rule, rIndex) => {
-          // ── ค่า default เมื่อยังไม่มีข้อมูลบันทึก: "ยังไม่ตรวจ" ไม่ใช่ "ไม่ผ่าน" (กันบันทึกว่าทุกคนไม่ผ่านทั้งที่ครูไม่ได้แตะ) ──
-          let savedVal;
-          if (student.record) { savedVal = student.record[rule]; }
-          else {
-            savedVal = 'ยังไม่ตรวจ';
-            if (rule === 'โบว์' && student.name.startsWith('นาย')) savedVal = 'ไม่ต้องใส่';
-            if (rule === 'หนวดเครา' && student.name.startsWith('นางสาว')) savedVal = 'ไม่ต้องใส่';
-          }
           const radName = `st_${sIndex}_rule_${rIndex}`;
+          // ข้อที่ไม่ต้องตรวจ (ตามห้อง/เพศ): ตั้งเป็น "–" ให้เอง ไม่มีปุ่มให้เลือก · ผ้าผูกคอลูกเสือของ ม.4–ม.5 ซ่อนไปเลย
+          if (ruleNA(rule, sCls, student.name)) { rulesHtml += ruleHidden(rule, sCls) ? ruleHiddenInput(radName) : ruleAutoHtml(rule, radName, student.name); return; }
+          // ── ค่า default เมื่อยังไม่มีข้อมูลบันทึก: "ยังไม่ตรวจ" ไม่ใช่ "ไม่ผ่าน" (กันบันทึกว่าทุกคนไม่ผ่านทั้งที่ครูไม่ได้แตะ) ──
+          const savedVal = student.record ? student.record[rule] : 'ยังไม่ตรวจ';
           if (currentLockedRules.indexOf(rule) !== -1) {
             // ข้อที่ถูกล็อก: ครูดูได้อย่างเดียว แก้ไขไม่ได้ (ฝ่ายปกครองเท่านั้นที่ตรวจข้อนี้ได้ ผ่านหน้าตรวจสอบซ้ำ)
             const lockedBadge = savedVal === 'ผ่าน' ? 'bg-green-100 text-green-700' : (savedVal === 'ไม่ผ่าน' ? 'bg-red-100 text-red-700' : (savedVal === 'ไม่ต้องใส่' ? 'bg-gray-200 text-gray-700' : 'bg-amber-100 text-amber-700'));
@@ -3963,13 +3978,13 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         let studentResult = { name: student.name, results: {} };
         let stillAllPending = true;
         ruleItems.forEach((rule, rIndex) => {
+          const na = ruleNA(rule, student.className || teacherLoaded.cls, student.name);
           let selected = document.querySelector(`input[name="st_${sIndex}_rule_${rIndex}"]:checked`);
-          let val = selected ? selected.value : 'ยังไม่ตรวจ';
+          let val = na ? 'ไม่ต้องใส่' : (selected ? selected.value : 'ยังไม่ตรวจ');
           studentResult.results[rule] = val;
           // "ยังไม่ได้แตะ" = ยังเป็นค่าเริ่มต้นของการ์ด คือ ยังไม่ตรวจ หรือ ไม่ต้องใส่ ที่ระบบตั้งให้เองตามเพศ (โบว์ของนักเรียนชาย / หนวดเคราของนักเรียนหญิง)
           // เดิมนับ "ไม่ต้องใส่" ที่ตั้งให้เองว่าครูแตะแล้ว ทำให้นักเรียนที่ยังไม่ได้ตรวจถูกบันทึกเป็นแถวว่างทุกครั้งที่กดบันทึก (แล้วถูกนับเป็น "ตรวจแล้ว/ผ่าน" บนหน้าแรก)
-          const dflt = ((rule === 'โบว์' && student.name.startsWith('นาย')) || (rule === 'หนวดเครา' && student.name.startsWith('นางสาว'))) ? 'ไม่ต้องใส่' : 'ยังไม่ตรวจ';
-          if (val !== dflt) stillAllPending = false;
+          if (!na && val !== 'ยังไม่ตรวจ') stillAllPending = false;   // ข้อที่ระบบตั้งให้เอง (ไม่ต้องตรวจ) ไม่นับว่าครูแตะแล้ว
         });
         // ข้ามนักเรียนที่ไม่เคยมีประวัติมาก่อน และครูไม่ได้แตะข้อไหนเลยสักข้อ
         // (กันไม่ให้บันทึก "ยังไม่ตรวจ" กลายเป็นข้อมูลจริงของคนที่ยังไม่ได้ดูเลย)
@@ -4079,8 +4094,10 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         // ฝ่ายปกครองตรวจได้ทุกข้อโดยตรง ไม่มีการล็อกหรือรอครูตรวจก่อนเลย (ต่างจากหน้าครูที่ข้อล็อกจะถูกปิดไว้)
         let rulesHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">`;
         ruleItems.forEach((rule, rIndex) => {
-          let val = (student.results && student.results[rule]) || 'ยังไม่ตรวจ';
           let radName = `verify_rule_${sIndex}_${rIndex}`;
+          const vCls = (verifyLoaded && verifyLoaded.cls) || currentVerifyClass;
+          if (ruleNA(rule, vCls, student.name)) { rulesHtml += ruleHidden(rule, vCls) ? ruleHiddenInput(radName) : ruleAutoHtml(rule, radName, student.name); return; }
+          let val = (student.results && student.results[rule]) || 'ยังไม่ตรวจ';
           rulesHtml += `<div class="bg-gray-50 p-3 rounded-xl border border-gray-200"><div class="text-sm font-bold text-gray-700 mb-2">${rule}</div><div class="grid grid-cols-2 gap-1.5 text-sm font-bold bg-white p-1 rounded-lg border border-gray-100"><label class="flex items-center justify-center gap-1 cursor-pointer py-1.5 rounded-md has-[:checked]:bg-green-100 has-[:checked]:text-green-700 text-gray-500"><input type="radio" name="${radName}" value="ผ่าน" class="hidden" ${val === 'ผ่าน' ? 'checked' : ''}> ผ่าน</label><label class="flex items-center justify-center gap-1 cursor-pointer py-1.5 rounded-md has-[:checked]:bg-red-100 has-[:checked]:text-red-700 text-gray-500"><input type="radio" name="${radName}" value="ไม่ผ่าน" class="hidden" ${val === 'ไม่ผ่าน' ? 'checked' : ''}> ไม่ผ่าน</label><label class="flex items-center justify-center gap-1 cursor-pointer py-1.5 rounded-md has-[:checked]:bg-amber-100 has-[:checked]:text-amber-700 text-gray-500"><input type="radio" name="${radName}" value="ยังไม่ตรวจ" class="hidden" ${val === 'ยังไม่ตรวจ' ? 'checked' : ''}> ยังไม่ตรวจ</label><label class="flex items-center justify-center gap-1 cursor-pointer py-1.5 rounded-md has-[:checked]:bg-gray-200 has-[:checked]:text-gray-800 text-gray-500"><input type="radio" name="${radName}" value="ไม่ต้องใส่" class="hidden" ${val === 'ไม่ต้องใส่' ? 'checked' : ''}> -</label></div></div>`;
         });
         rulesHtml += `</div>`;
@@ -4113,10 +4130,11 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         let studentResult = { name: student.name, results: {} };
         let stillAllPending = true;
         ruleItems.forEach((rule, rIndex) => {
+          const na = ruleNA(rule, verifyLoaded.cls, student.name);
           let selected = document.querySelector(`input[name="verify_rule_${sIndex}_${rIndex}"]:checked`);
-          let val = selected ? selected.value : 'ยังไม่ตรวจ';
+          let val = na ? 'ไม่ต้องใส่' : (selected ? selected.value : 'ยังไม่ตรวจ');
           studentResult.results[rule] = val;
-          if (val !== 'ยังไม่ตรวจ') stillAllPending = false;
+          if (!na && val !== 'ยังไม่ตรวจ') stillAllPending = false;
         });
         // ข้ามคนที่ไม่เคยมีประวัติมาก่อน และฝ่ายปกครองไม่ได้แตะข้อไหนเลยสักข้อ (กันบันทึกข้อมูลขยะเหมือนหน้าครู)
         if (stillAllPending && !student.inspected) return;
@@ -5019,7 +5037,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       });
     }
 
-    const LK_ICON = [[/ปัก|ชื่อ/, '🧵'], [/เลข/, '🔢'], [/กระโปรง|กางเกง/, '👖'], [/เข็มขัด/, '🎗️'], [/เข็ม|ตรา/, '📍'], [/จุด|ระดับ/, '🔵'], [/ถุงเท้า/, '🧦'], [/รองเท้า/, '👟'], [/ผม/, '💇'], [/เล็บ/, '💅'], [/เสื้อ/, '👕'], [/โบว์/, '🎀']];
+    const LK_ICON = [[/ผ้าผูกคอ|ลูกเสือ/, '🧣'], [/ปัก|ชื่อ/, '🧵'], [/เลข/, '🔢'], [/กระโปรง|กางเกง/, '👖'], [/เข็มขัด/, '🎗️'], [/เข็ม|ตรา/, '📍'], [/จุด|ระดับ/, '🔵'], [/ถุงเท้า/, '🧦'], [/รองเท้า/, '👟'], [/ผม/, '💇'], [/เล็บ/, '💅'], [/เสื้อ/, '👕'], [/โบว์/, '🎀']];
     let lkRules = [];
     function lkIcon(n) { const f = LK_ICON.find(x => x[0].test(n)); return f ? f[1] : '📋'; }
     function renderLockManagerList(rules) {
@@ -6080,7 +6098,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       records.forEach((rec, ri) => {
         const broken = rec.brokenRules.length > 0, mname = rec['เดือน'] || 'ไม่มีข้อมูล';
         let nPass = 0, nFail = 0, nWait = 0;
-        const chips = ruleItems.map(rule => {
+        const chips = ruleItems.filter(rule => !ruleHidden(rule, studentClass) || (rec[rule] && rec[rule] !== 'ไม่ต้องใส่')).map(rule => {
           let status = rec[rule]; if (!status || status === 'undefined') status = 'ไม่ต้องใส่';
           if (status === 'ผ่าน') nPass++; else if (status === 'ไม่ผ่าน') nFail++; else if (status === 'ยังไม่ตรวจ') nWait++;
           const k = status === 'ผ่าน' ? 'ok' : status === 'ไม่ผ่าน' ? 'bad' : status === 'ยังไม่ตรวจ' ? 'wait' : 'na';
