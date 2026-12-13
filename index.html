@@ -12,8 +12,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/gkSkRmVf/0349A1D2-CE9F-4F6A-AA7A-79D86926DA4B.png">
   <link rel="apple-touch-icon" sizes="152x152" href="https://i.postimg.cc/gkSkRmVf/0349A1D2-CE9F-4F6A-AA7A-79D86926DA4B.png">
   <link rel="apple-touch-icon" sizes="120x120" href="https://i.postimg.cc/gkSkRmVf/0349A1D2-CE9F-4F6A-AA7A-79D86926DA4B.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#fffcf9">
   <meta name="apple-mobile-web-app-title" content="ฝ่ายปกครอง">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -509,6 +511,28 @@ select.ed-in{padding-right:32px;appearance:none;-webkit-appearance:none}
 .rl-level{font-size:12px;font-weight:700;color:var(--t1);background:var(--tb);border:1px solid var(--tl);border-radius:12px;padding:8px 10px;text-align:center}
 @media (prefers-reduced-motion:reduce){.rl-row.rl-flash{animation:none}}
 /* ===== ส่วนท้ายหน้า (ft-) ===== */
+.dr-sum{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
+.dr-sum span{padding:6px 12px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:14px;font-weight:600}
+.dr-sum b{font-size:16px}
+.pwa-hdr{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 11px;border-radius:999px;border:1px solid rgba(219,39,119,.28);background:linear-gradient(135deg,#fff 0%,#fdf2f8 100%);color:#be185d;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -14px rgba(190,24,93,.8);transition:transform .15s,box-shadow .15s}
+.pwa-hdr:hover{box-shadow:0 10px 22px -12px rgba(190,24,93,.75)}.pwa-hdr:active{transform:translateY(-50%) scale(.96)}
+.pwa-hdr .pwa-i{width:22px;height:22px;display:inline-flex}.pwa-hdr svg{width:22px;height:22px}
+.pwa-hdr[hidden],.ft-app[hidden]{display:none!important}
+@media (max-width:767px){.pwa-hdr{right:10px;width:40px;padding:0;justify-content:center}.pwa-hdr .pwa-t{display:none}}
+@media (max-width:349px){.pwa-hdr{display:none!important}}
+.ft-acts{display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pwa-g{text-align:left;font-size:14.5px;line-height:1.6;color:#334155}
+.pwa-g .pwa-why{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 14px}
+.pwa-g .pwa-why span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8}
+.pwa-g ol{margin:0;padding:0;list-style:none;counter-reset:pg}
+.pwa-g li{counter-increment:pg;position:relative;padding:9px 10px 9px 44px;margin-bottom:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}
+.pwa-g li::before{content:counter(pg);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:999px;background:linear-gradient(135deg,#db2777,#7c3aed);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pwa-g .k{display:inline-block;padding:0 7px;border-radius:7px;background:#fff;border:1px solid #cbd5e1;font-weight:700;color:#0f172a;white-space:nowrap}
+.pwa-g .pwa-warn{margin-bottom:12px;padding:10px 12px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13.5px}
+.pwa-g .pwa-note{margin-top:10px;font-size:12.5px;color:#64748b;text-align:center}
+.pwa-g .pwa-tabs{display:flex;gap:6px;margin-bottom:10px}
+.pwa-g .pwa-tabs button{flex:1;border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:7px 6px;font:inherit;font-size:13px;font-weight:600;color:#475569;cursor:pointer}
+.pwa-g .pwa-tabs button[aria-pressed="true"]{background:#fdf2f8;border-color:#f9a8d4;color:#be185d}
 .ft-card{position:relative;overflow:hidden;border-radius:30px;padding:22px 20px 16px;color:#fff;text-align:center;background:#c026d3;background:linear-gradient(135deg,#db2777 0%,#c026d3 48%,#7c3aed 100%);background-size:200% 200%;animation:mpGrad 10s ease infinite;box-shadow:0 26px 50px -24px rgba(190,24,93,.75),inset 0 1px 0 rgba(255,255,255,.35)}
 .ft-card::before{content:'';position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px);background-size:18px 18px;opacity:.5;pointer-events:none}
 .ft-orb{position:absolute;border-radius:999px;background:rgba(255,255,255,.13);pointer-events:none}
@@ -1937,6 +1961,65 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
 .adp-m[disabled]{opacity:.4;cursor:not-allowed;background:#f8fafc}
 .adp-note{margin:8px 2px 0;font-size:11px;font-weight:600;color:#94a3b8;line-height:1.45}
 @media (max-width:400px){.adp{padding:4px 12px 2px}.adp-mrow{flex-direction:column;align-items:stretch;gap:4px}.adp-ml{flex:none}.adp-sem b{font-size:14.5px}}
+.dm-badge{flex:none;min-width:24px;height:24px;padding:0 7px;margin-left:4px;border-radius:999px;background:linear-gradient(135deg,#e11d48,#f97316);color:#fff;font-size:12.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 12px -6px rgba(225,29,72,.8);animation:dmPulse 2.2s ease-in-out infinite}
+.dm-badge[hidden]{display:none}
+@keyframes dmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+#view-letters .lt-back{color:#075985;background:#e0f2fe}
+#view-letters .lt-hero{background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 55%,#14b8a6 125%);box-shadow:0 26px 42px -28px rgba(12,74,110,.85)}
+.lt-rule{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lt-rule span{font-size:12px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px}
+.lt-rule b{font-size:14px}
+#view-letters .lt-btn{border-color:#bae6fd;color:#075985;box-shadow:0 4px 10px -8px rgba(7,89,133,.6)}
+#view-letters .lt-btn-main{background:linear-gradient(135deg,#075985,#0d9488 70%,#14b8a6);color:#fff;border:0}
+#view-letters .lt-btn-main:disabled{opacity:.5;cursor:not-allowed}
+#view-letters .lt-tools{border-color:#e0f2fe;box-shadow:0 12px 24px -20px rgba(7,89,133,.5)}
+#view-letters .slx-pick,#view-letters .slx-sel{color:#075985}
+#view-letters .slx-sel,#view-letters .slx-search,#view-letters .slx-f{border-color:#e0f2fe}
+#view-letters .slx-f{color:#0f3a52}#view-letters .slx-f b{color:#0369a1}
+#view-letters .slx-f[data-on="1"]{background:#075985;border-color:#075985;color:#fff}#view-letters .slx-f[data-on="1"] b{color:#a5f3fc}
+#view-letters .lt-empty{border-color:#bae6fd;color:#075985}
+.lt-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.lt-sk{height:220px}
+.lt-card{position:relative;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #e0f2fe;border-radius:22px;padding:14px;box-shadow:0 14px 26px -22px rgba(7,89,133,.7);overflow:hidden}
+.lt-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#cbd5e1}
+.lt-card[data-state="now"]::before{background:linear-gradient(180deg,#f97316,#e11d48)}
+.lt-card[data-state="done"]::before{background:#38bdf8}.lt-card[data-state="end"]::before{background:#10b981}
+.lt-top{display:flex;align-items:center;gap:10px}
+.lt-av{flex:none;width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(135deg,#0369a1,#14b8a6)}
+.lt-card[data-state="now"] .lt-av{background:linear-gradient(135deg,#ea580c,#e11d48)}
+.lt-id{flex:1;min-width:0;display:flex;flex-direction:column}
+.lt-id b{font-size:15.5px;font-weight:900;color:#0f172a;line-height:1.3;overflow-wrap:anywhere}
+.lt-id small{font-size:12px;font-weight:700;color:#64748b}
+.lt-total{flex:none;display:flex;flex-direction:column;align-items:center;min-width:54px;padding:4px 8px;border-radius:14px;background:#f0f9ff;color:#075985}
+.lt-card[data-state="now"] .lt-total{background:#fff1f2;color:#be123c}
+.lt-total b{font-size:24px;font-weight:900;line-height:1.05}.lt-total small{font-size:10.5px;font-weight:800}
+.lt-chips{display:flex;gap:6px;flex-wrap:wrap}
+.lt-chips span{font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.lt-c-ab{background:#fff1f2;color:#be123c}.lt-c-le{background:#f5f3ff;color:#6d28d9}.lt-c-la{background:#fff7ed;color:#c2410c}
+.lt-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lt-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border-radius:14px;padding:7px 4px;border:1.5px solid #e2e8f0;background:#f8fafc;color:#94a3b8}
+.lt-step i{font-style:normal;width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:#e2e8f0;color:#64748b}
+.lt-step b{font-size:12px;font-weight:900;line-height:1.2}.lt-step small{font-size:10.5px;font-weight:700;line-height:1.25}
+.lt-s-done{border-color:#a7f3d0;background:#ecfdf5;color:#047857}.lt-s-done i{background:#10b981;color:#fff}
+.lt-s-now{border-color:#fdba74;background:linear-gradient(160deg,#fff7ed,#fff);color:#c2410c;box-shadow:0 8px 16px -12px rgba(234,88,12,.8)}.lt-s-now i{background:linear-gradient(135deg,#f97316,#e11d48);color:#fff}
+.lt-s-wait{border-color:#fecdd3;background:#fff1f2;color:#be123c}.lt-s-wait i{background:#fecdd3;color:#be123c}
+.lt-ahead{font-size:12px;font-weight:800;color:#be123c;background:#fff1f2;border:1px dashed #fda4af;border-radius:12px;padding:6px 10px}
+.lt-act{display:flex;gap:8px}
+.lt-print{flex:1;border:0;border-radius:14px;padding:10px 10px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ea580c,#e11d48);cursor:pointer;font-family:inherit;box-shadow:0 10px 18px -12px rgba(225,29,72,.9)}
+.lt-done{flex:none;border:1.5px solid #a7f3d0;border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:900;color:#047857;background:#ecfdf5;cursor:pointer;font-family:inherit;white-space:nowrap}
+.lt-print:hover{filter:brightness(1.05)}.lt-done:hover{background:#d1fae5}
+.lt-act-quiet{justify-content:center;font-size:12.5px;font-weight:800;color:#0369a1;background:#f0f9ff;border-radius:12px;padding:8px}
+.lt-foot{display:flex;justify-content:flex-end}
+.lt-undo{border:0;background:none;padding:2px 4px;font-size:11.5px;font-weight:700;color:#94a3b8;text-decoration:underline;cursor:pointer;font-family:inherit}
+.lt-undo:hover{color:#e11d48}
+.lt-alert{display:flex;flex-direction:column;gap:8px}
+.lt-al{display:flex;flex-direction:column;gap:2px;text-align:left;border-radius:14px;padding:9px 12px;background:#fff7ed;border:1px solid #fed7aa}
+.lt-al b{font-size:15px;font-weight:900;color:#0f172a}.lt-al span{font-size:13px;font-weight:700;color:#9a3412}.lt-al em{font-style:normal;font-weight:900;color:#c2410c}
+.lt-wc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 16px;border:0;border-radius:22px;padding:14px 16px;color:#fff;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#c2410c,#e11d48 60%,#f43f5e);box-shadow:0 18px 30px -20px rgba(225,29,72,.9)}
+.lt-wc-ico{font-size:26px}.lt-wc-t{flex:1;min-width:0;display:flex;flex-direction:column}.lt-wc-t b{font-size:16px;font-weight:900}.lt-wc-t small{font-size:12px;font-weight:700;opacity:.92}
+.lt-wc-go{font-size:28px;font-weight:900;opacity:.9}
+@media (max-width:380px){.lt-card{padding:12px}.lt-step small{font-size:10px}.lt-print{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.dm-badge{animation:none}}
 .slx-btn-main{border:0;color:#fff;background:linear-gradient(135deg,#9a3412,#ea580c 60%,#f59e0b);box-shadow:0 10px 18px -10px rgba(154,52,18,.9)}
 .slx-btn-main:hover{background:linear-gradient(135deg,#7c2d12,#c2410c 60%,#d97706)}
 .slx-hero{position:relative;overflow:hidden;border-radius:28px;padding:22px 20px 18px;color:#fff;background:linear-gradient(135deg,#7c2d12 0%,#b45309 58%,#f59e0b 125%);box-shadow:0 26px 42px -28px rgba(124,45,18,.85)}
@@ -2067,6 +2150,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         </div>
       </a>
     </div>
+    <button type="button" class="pwa-hdr" data-pwa-btn hidden onclick="pwaInstall()" aria-label="ติดตั้งเป็นแอปบนมือถือ/คอม" title="ติดตั้งเป็นแอป"><span class="pwa-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7.5v6.5"/><path d="m9.2 11.4 2.8 2.8 2.8-2.8"/><path d="M10.5 18.3h3"/></svg></span><span class="pwa-t">ติดตั้งแอป</span></button>
   </header>
 
   <main class="flex-grow p-4 container mx-auto max-w-6xl relative z-0">
@@ -2686,6 +2770,16 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       <div id="slx-list" aria-live="polite"></div>
     </div>
 
+    <div id="view-letters" class="hidden">
+      <div class="flex justify-between items-center mb-4 no-print glass-card p-3 rounded-2xl gap-2 flex-wrap vbar">
+        <button type="button" onclick="goHome(true)" class="slx-back lt-back">← กลับหน้าแรก</button>
+        <div id="lt-actions" class="flex items-center gap-2 flex-wrap"></div>
+      </div>
+      <div id="lt-hero" class="slx-hero lt-hero rise"></div>
+      <div id="lt-tools" class="slx-tools lt-tools"></div>
+      <div id="lt-list" aria-live="polite"></div>
+    </div>
+
     <!-- 7. หน้าบันทึกพฤติกรรม (Dark Mode) -->
     <div id="view-conduct" class="hidden">
       <div class="flex justify-between items-center gap-2 mb-4 no-print glass-card p-3 rounded-2xl vbar">
@@ -2877,7 +2971,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       <div class="ft-line" aria-hidden="true"></div>
       <div class="ft-bottom">
         <p class="ft-copy">© 2026 · พัฒนาโดย <b>ครูโอ๊ต</b> <span class="ft-heart" aria-label="ด้วยใจ">💗</span></p>
-        <button type="button" class="ft-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="กลับขึ้นด้านบน">↑ ขึ้นด้านบน</button>
+        <span class="ft-acts"><button type="button" class="ft-top ft-app" data-pwa-btn hidden onclick="pwaInstall()">📲 ติดตั้งเป็นแอป</button><button type="button" class="ft-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="กลับขึ้นด้านบน">↑ ขึ้นด้านบน</button></span>
       </div>
     </div>
   </footer>
@@ -2898,7 +2992,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     let currentSemester = 2;
     let currentAY = (new Date().getFullYear() + 543) - (new Date().getMonth() < 4 ? 1 : 0);
     // คำสั่งที่นับ/แสดงข้อมูลตามเทอม — callAPI แนบ semester และ academicYear ให้เองทุกครั้ง (หน้าเว็บที่เรียกไม่ต้องรู้เรื่องนี้)
-    const SEM_ACTIONS = new Set(['getAbsenceDoc','getSlip','getSlipClass','getSlipOverview','getSlipEdit','saveSlip','getStudentsForInspection','saveInspections','getInspectionsForVerification','saveInspectionVerification','getDisciplineReport','exportMonthlyDisciplineReportDoc','getAbsenceReport','getComparisonData','studentLoginByName','studentLoginById','getStudentFullHistory','exportStudentHistoryDoc','classMonitorOverview','saveMonitorComment','getConductOverview','getSemesterProgress','getWorkCenter','getSemesterSummary','getConductRecords']);
+    const SEM_ACTIONS = new Set(['getLetterQueue','getLetterAlerts','markLetters','getAbsenceDoc','getSlip','getSlipClass','getSlipOverview','getSlipEdit','saveSlip','getStudentsForInspection','saveInspections','getInspectionsForVerification','saveInspectionVerification','getDisciplineReport','exportMonthlyDisciplineReportDoc','getAbsenceReport','getComparisonData','studentLoginByName','studentLoginById','getStudentFullHistory','exportStudentHistoryDoc','classMonitorOverview','saveMonitorComment','getConductOverview','getSemesterProgress','getWorkCenter','getSemesterSummary','getConductRecords']);
     const discReportSort = (a, b) => a.className === b.className
       ? (a.month === b.month ? thSort(a.name, b.name) : MONTH_ORDER.indexOf(a.month) - MONTH_ORDER.indexOf(b.month))
       : thSort(a.className, b.className);
@@ -3128,7 +3222,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     }
     // SEM-END>>>
 
-    const ALL_VIEWS = ['view-home','view-teacher','view-discipline','view-verify-inspection','view-student','view-student-history','view-lock-manager','view-attendance-input','view-absence-stats','view-conduct','view-conduct-overview','view-contact','view-comparison','view-overview','view-workcenter','view-admin-settings','view-conduct-rules','view-slips'];
+    const ALL_VIEWS = ['view-home','view-teacher','view-discipline','view-verify-inspection','view-student','view-student-history','view-lock-manager','view-attendance-input','view-absence-stats','view-conduct','view-conduct-overview','view-contact','view-comparison','view-overview','view-workcenter','view-admin-settings','view-conduct-rules','view-slips','view-letters'];
 
     function showView(id) {
       ALL_VIEWS.forEach(v => document.getElementById(v).classList.add('hidden'));
@@ -3259,6 +3353,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     // ==================== ศูนย์งานค้าง (ฝ่ายปกครอง) + สรุปรายภาคเรียน (Word) ====================
     const DISC_MENU = [
       { act: 'conduct', icon: '⚖️', title: 'คะแนนพฤติกรรม', desc: 'บันทึก · แก้ไข · ลบ · ดูภาพรวมทุกห้อง', grad: 'from-rose-500 to-orange-500' },
+      { act: 'letters', icon: '📨', title: 'หนังสือแจ้งผู้ปกครอง (ขาด/ลา/สาย)', desc: 'ครบ 3 · 5 · 7 ครั้ง · รอพิมพ์ / พิมพ์แล้ว', grad: 'from-sky-700 to-teal-400' },
       { act: 'slips', icon: '📜', title: 'ใบตักเตือน / ทัณฑ์บน', desc: 'ตักเตือน · ทัณฑ์บน · ตักเตือนวิชาการ · ดูทุกห้อง', grad: 'from-orange-700 to-amber-500' },
       { act: 'report', icon: '📋', title: 'รายงานการทำผิดระเบียบ', desc: 'ทะเบียนนักเรียนที่ผิดระเบียบรายเดือน', grad: 'from-purple-500 to-indigo-500' },
       { act: 'verify', icon: '🔍', title: 'ตรวจแต่งกาย (ฝ่ายปกครอง)', desc: 'ตรวจสอบซ้ำได้ทุกข้อเหมือนครูประจำชั้น', grad: 'from-cyan-500 to-sky-500' },
@@ -3269,9 +3364,9 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       { act: 'rules', icon: '📐', title: 'เกณฑ์ตัดคะแนนพฤติกรรม', desc: 'เพิ่ม · แก้ไข · ลบ · เรียงลำดับข้อความผิด', grad: 'from-orange-500 to-rose-500' },
       { act: 'settings', icon: '⚙️', title: 'ตั้งค่าระบบ', desc: 'รหัสผ่าน · เทอม · วันเปิด-ปิด · เดือนที่แสดง', grad: 'from-slate-600 to-indigo-600' }
     ];
-    const DISC_GRAD = { slips: 'linear-gradient(135deg,#9a3412,#f59e0b)', absdoc: 'linear-gradient(135deg,#0369a1,#22d3ee)', slipdoc: 'linear-gradient(135deg,#7c2d12,#ea580c)', conduct: 'linear-gradient(135deg,#e11d48,#fb923c)', report: 'linear-gradient(135deg,#a855f7,#6366f1)', verify: 'linear-gradient(135deg,#06b6d4,#3b82f6)', work: 'linear-gradient(135deg,#f59e0b,#f97316)', summary: 'linear-gradient(135deg,#10b981,#14b8a6)', rules: 'linear-gradient(135deg,#f97316,#f43f5e)', settings: 'linear-gradient(135deg,#475569,#4f46e5)' };
+    const DISC_GRAD = { letters: 'linear-gradient(135deg,#075985,#0d9488 70%,#5eead4)', slips: 'linear-gradient(135deg,#9a3412,#f59e0b)', absdoc: 'linear-gradient(135deg,#0369a1,#22d3ee)', slipdoc: 'linear-gradient(135deg,#7c2d12,#ea580c)', conduct: 'linear-gradient(135deg,#e11d48,#fb923c)', report: 'linear-gradient(135deg,#a855f7,#6366f1)', verify: 'linear-gradient(135deg,#06b6d4,#3b82f6)', work: 'linear-gradient(135deg,#f59e0b,#f97316)', summary: 'linear-gradient(135deg,#10b981,#14b8a6)', rules: 'linear-gradient(135deg,#f97316,#f43f5e)', settings: 'linear-gradient(135deg,#475569,#4f46e5)' };
     function discMenuHtml() {
-      return '<div class="ar-body dm-body">' + DISC_MENU.map(m => `<button type="button" class="ar-card dm-card" data-act="${m.act}"><span class="ar-ico" style="background:${DISC_GRAD[m.act] || '#6366f1'}" aria-hidden="true">${m.icon}</span><span class="ar-txt"><span class="ar-t">${m.title}</span><span class="ar-s">${m.desc}</span></span><span class="ar-go dm-go" aria-hidden="true">›</span></button>`).join('') + '</div>';
+      return '<div class="ar-body dm-body">' + DISC_MENU.map(m => `<button type="button" class="ar-card dm-card" data-act="${m.act}"><span class="ar-ico" style="background:${DISC_GRAD[m.act] || '#6366f1'}" aria-hidden="true">${m.icon}</span><span class="ar-txt"><span class="ar-t">${m.title}</span><span class="ar-s">${m.desc}</span></span>${m.act === 'letters' ? '<span class="dm-badge" id="dm-badge-letters" hidden></span>' : ''}<span class="ar-go dm-go" aria-hidden="true">›</span></button>`).join('') + '</div>';
     }
     function runDisciplineAction(act) {
       if (act === 'report') showDisciplineMonthSelector();
@@ -3282,6 +3377,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       else if (act === 'conduct') { conductPasswordVerified = true; loadConductOverview(); }
       else if (act === 'rules') openConductRules();
       else if (act === 'slips') slxOpen('disc', '');
+      else if (act === 'letters') ltOpen();
       else if (act === 'absdoc') exportAbsenceDoc();
       else if (act === 'slipdoc') exportSlipDoc();
     }
@@ -3299,6 +3395,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
             if (el && el.style) { el.style.setProperty('--c1', c[0]); el.style.setProperty('--c2', c[1]); el.style.setProperty('--c3', c[2]); }
             (el || document).querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => { resolve(b.dataset.act); Swal.close(); }));
             setTimeout(() => { const a = document.activeElement; if (a && a.classList && a.classList.contains('dm-card')) a.blur(); }, 0);   // ไม่ให้การ์ดแรกมีกรอบโฟกัสค้างตอนเปิด
+            ltMenuBadge();   // ตัวเลขหนังสือที่รอพิมพ์
           }
         }).then(() => resolve(null));
       });
@@ -3313,7 +3410,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       callAPI('getWorkCenter', { password: currentDisciplineAuth }).then(res => {
         if (myToken !== wcToken) return;
         if (!res || res.error) { document.getElementById('wc-container').innerHTML = ''; MySwal.fire('ผิดพลาด', (res && res.error) || 'โหลดข้อมูลไม่สำเร็จ', 'error'); return; }
-        renderWorkCenter(res);
+        renderWorkCenter(res); ltWorkCenterBanner();
       }).catch(() => { if (myToken !== wcToken) return; document.getElementById('wc-container').innerHTML = '<div class="text-center p-12 glass-card rounded-3xl text-red-500 font-bold shadow">❌ โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</div>'; });
     }
     function renderWorkCenter(res) {
@@ -3891,6 +3988,97 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       if (e.target && e.target.type === 'radio') recomputeTeacherStats();
     });
 
+    // <<<DRAFT-BEGIN
+    // ==================== กันผลตรวจแต่งกายหาย: เก็บ "ร่าง" ไว้ในเครื่องระหว่างติ๊ก ====================
+    // เน็ตหลุด / เผลอปิดหน้า / มือถือรีเฟรชเอง → เปิดห้องเดิมอีกครั้ง ระบบถามว่าจะกู้คืนผลที่ติ๊กค้างไว้ไหม
+    // เก็บเฉพาะข้อที่ต่างจากข้อมูลในระบบ · ลบทิ้งเมื่อบันทึกสำเร็จ · หมดอายุ 3 วัน
+    const DRAFT_TTL = 3 * 24 * 3600 * 1000;
+    const DRAFT_CFG = {
+      teacher: { rad: (si, ri) => `st_${si}_rule_${ri}`, list: () => currentStudents, loaded: () => teacherLoaded, after: () => recomputeTeacherStats(), who: 'ครู' },
+      verify: { rad: (si, ri) => `verify_rule_${si}_${ri}`, list: () => currentVerifyStudents, loaded: () => verifyLoaded, after: () => {}, who: 'ฝ่ายปกครอง' }
+    };
+    const draftBase = { teacher: null, verify: null }, draftTimer = { teacher: 0, verify: 0 };
+    const draftKey = (mode, L) => `oomsin_draft_${mode}_${currentAY}_${L.mon}_${L.cls}`;
+    function draftSnap(mode) {
+      const C = DRAFT_CFG[mode], out = {};
+      (C.list() || []).forEach((st, si) => {
+        const o = {};
+        ruleItems.forEach((rule, ri) => { const el = document.querySelector(`input[name="${C.rad(si, ri)}"]:checked`); if (el && !el.hidden) o[rule] = el.value; });
+        out[st.name] = o;
+      });
+      return out;
+    }
+    function draftRead(mode, L) {
+      try {
+        const d = JSON.parse(localStorage.getItem(draftKey(mode, L)) || 'null');
+        if (!d || !d.d || Date.now() - (+d.at || 0) > DRAFT_TTL) { localStorage.removeItem(draftKey(mode, L)); return null; }
+        return d;
+      } catch (e) { return null; }
+    }
+    function draftWrite(mode) {
+      clearTimeout(draftTimer[mode]); draftTimer[mode] = 0;
+      const L = DRAFT_CFG[mode].loaded(), base = draftBase[mode];
+      if (!L || !base) return;
+      const now = draftSnap(mode), dirty = {};
+      Object.keys(now).forEach(n => {
+        const b = base[n] || {}, diff = {};
+        Object.keys(now[n]).forEach(rule => { if (now[n][rule] !== b[rule]) diff[rule] = now[n][rule]; });
+        if (Object.keys(diff).length) dirty[n] = diff;
+      });
+      try {
+        if (Object.keys(dirty).length) localStorage.setItem(draftKey(mode, L), JSON.stringify({ at: Date.now(), cls: L.cls, mon: L.mon, d: dirty }));
+        else localStorage.removeItem(draftKey(mode, L));
+      } catch (e) {}
+    }
+    function draftTouch(mode) { clearTimeout(draftTimer[mode]); draftTimer[mode] = setTimeout(() => draftWrite(mode), 250); }
+    function draftClear(mode, L) {
+      L = L || DRAFT_CFG[mode].loaded();
+      clearTimeout(draftTimer[mode]); draftTimer[mode] = 0;
+      if (L) { try { localStorage.removeItem(draftKey(mode, L)); } catch (e) {} }
+      draftBase[mode] = draftSnap(mode);
+    }
+    // หลังแสดงรายชื่อ: จำค่าตั้งต้น แล้วเช็คว่ามีร่างค้างของห้อง/เดือนนี้ไหม
+    function draftAfterRender(mode) {
+      const C = DRAFT_CFG[mode], L = C.loaded();
+      draftBase[mode] = draftSnap(mode);
+      if (!L) return;
+      const d = draftRead(mode, L); if (!d) return;
+      const list = C.list() || [], idx = {}; list.forEach((st, i) => { idx[st.name] = i; });
+      let people = 0, items = 0;
+      const apply = [];
+      Object.keys(d.d).forEach(n => {
+        if (!(n in idx)) return;
+        let hit = 0;
+        Object.keys(d.d[n]).forEach(rule => {
+          const ri = ruleItems.indexOf(rule); if (ri < 0) return;
+          const el = document.querySelector(`input[name="${C.rad(idx[n], ri)}"][value="${CSS.escape(d.d[n][rule])}"]`);
+          if (el && !el.hidden && !el.checked) { apply.push(el); hit++; }
+        });
+        if (hit) { people++; items += hit; }
+      });
+      if (!apply.length) { try { localStorage.removeItem(draftKey(mode, L)); } catch (e) {} return; }
+      const t = new Date(+d.at), hm = String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
+      const day = localDateStr(t) === localDateStr() ? 'วันนี้' : thDateShort(localDateStr(t));
+      edFire('draft', { html: edHero('📝', 'พบผลที่ติ๊กค้างไว้', `ห้อง ${escHtml(L.cls)} · เดือน${escHtml(L.mon)}`) +
+          `<div class="ed-body"><div class="dr-sum"><span><b>${people}</b> คน</span><span><b>${items}</b> ข้อ</span><span>ติ๊กไว้${day === 'วันนี้' ? 'วันนี้' : 'เมื่อ ' + day} <b>${hm}</b> น.</span></div>
+          <div class="pw-note" style="margin:0">ยังไม่ได้กดบันทึก (เน็ตหลุดหรือปิดหน้าไปก่อน) — กด "กู้คืน" แล้วตรวจดูอีกครั้งก่อนบันทึก</div></div>`,
+        confirmButtonText: '↩️ กู้คืน', cancelButtonText: 'ทิ้ง', allowOutsideClick: false, allowEscapeKey: false })
+        .then(r => {
+          if (DRAFT_CFG[mode].loaded() !== L) return;   // สลับห้องไปแล้ว
+          if (r.isConfirmed) {
+            apply.forEach(el => { el.checked = true; });
+            C.after(); draftWrite(mode);
+            MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'กู้คืนแล้ว', text: 'ตรวจดูแล้วกด "บันทึก" อีกครั้งนะครับ', showConfirmButton: false, timer: 3500, timerProgressBar: true });
+          } else draftClear(mode, L);
+        });
+    }
+    document.getElementById('students-container').addEventListener('change', (e) => { if (e.target && e.target.type === 'radio') draftTouch('teacher'); });
+    document.getElementById('verify-students-container').addEventListener('change', (e) => { if (e.target && e.target.type === 'radio') draftTouch('verify'); });
+    // ปิดแอป/สลับแอป: เขียนร่างทันที (มือถือมักปิดหน้าโดยไม่รอ)
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') ['teacher', 'verify'].forEach(m => { if (draftTimer[m]) draftWrite(m); }); });
+    window.addEventListener('pagehide', () => ['teacher', 'verify'].forEach(m => { if (draftTimer[m]) draftWrite(m); }));
+    // DRAFT-END>>>
+
     function renderStudentCards() {
       teacherFilter = 'all';
       const container = document.getElementById('students-container');
@@ -3948,6 +4136,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       }).join('');
       container.innerHTML = cardsHtml;
       recomputeTeacherStats();
+      draftAfterRender('teacher');
     }
 
     // ปุ่ม "ผ่านทั้งหมด" — ตั้งทุกข้อของนักเรียนคนนั้นเป็น "ผ่าน" ในคลิกเดียว ยกเว้นข้อที่เป็น "ไม่ต้องใส่" อยู่แล้ว
@@ -3963,6 +4152,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         if (passRadio) passRadio.checked = true;
       });
       recomputeTeacherStats(); // ตั้งค่าด้วยโค้ดตรงๆ ไม่ยิง change event เอง ต้องเรียกนับสรุปใหม่เอง
+      draftTouch('teacher');
     }
 
     let teacherLoaded = null;   // ห้อง/เดือนของรายชื่อที่แสดงอยู่จริง
@@ -3997,8 +4187,9 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         return;
       }
       MySwal.fire({ title: 'กำลังบันทึกข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      const savedL = teacherLoaded;
       callAPI('saveInspections', { month: teacherLoaded.mon, className: teacherLoaded.cls, dataArray: dataToSave, password: currentTeacherAuth }).then(res => {
-        if (res.success) { MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกสำเร็จ!', text: `ห้อง ${currentClass}`, showConfirmButton: false, timer: 3000, timerProgressBar: true }); }
+        if (res.success) { if (teacherLoaded === savedL) draftClear('teacher', savedL); else try { localStorage.removeItem(draftKey('teacher', savedL)); } catch (e) {} MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกสำเร็จ!', text: `ห้อง ${currentClass}`, showConfirmButton: false, timer: 3000, timerProgressBar: true }); }
         else { MySwal.fire('ผิดพลาด', res.message, 'error'); }
       }).catch(() => MySwal.fire('ผิดพลาด', 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error'))
         .finally(() => unlockButton(btn));
@@ -4105,6 +4296,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         return `<div class="bg-white rounded-2xl p-4 md:p-6 mb-4 border border-gray-200">${headerHtml}${monitorCommentHtml}${summaryStatsHtml}${rulesHtml}</div>`;
       }).join('');
       container.innerHTML = cardsHtml;
+      draftAfterRender('verify');
     }
 
     // ปุ่ม "ผ่านทั้งหมด" — เหมือนหน้าครูทุกอย่าง ตั้งทุกข้อเป็นผ่านยกเว้นข้อที่เป็น "ไม่ต้องใส่" อยู่แล้ว
@@ -4115,6 +4307,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         const passRadio = document.querySelector(`input[name="verify_rule_${sIndex}_${rIndex}"][value="ผ่าน"]`);
         if (passRadio) passRadio.checked = true;
       });
+      draftTouch('verify');
     }
 
     let verifyLoaded = null;
@@ -4146,8 +4339,9 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         return;
       }
       MySwal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => MySwal.showLoading() });
+      const savedV = verifyLoaded;
       callAPI('saveInspectionVerification', { className: verifyLoaded.cls, month: verifyLoaded.mon, dataArray: dataToSave, password: currentDisciplineAuth }).then(res => {
-        if (res.success) { MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกสำเร็จ!', text: `ห้อง ${currentVerifyClass}`, showConfirmButton: false, timer: 3000, timerProgressBar: true }); }
+        if (res.success) { if (verifyLoaded === savedV) draftClear('verify', savedV); else try { localStorage.removeItem(draftKey('verify', savedV)); } catch (e) {} MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกสำเร็จ!', text: `ห้อง ${currentVerifyClass}`, showConfirmButton: false, timer: 3000, timerProgressBar: true }); }
         else { MySwal.fire('ผิดพลาด', res.message, 'error'); }
       }).catch(() => MySwal.fire('ผิดพลาด', 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error'))
         .finally(() => unlockButton(btn));
@@ -4839,7 +5033,53 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         return doc(kids.concat(signBlocks()));
       }
 
-      return { buildDisciplineReport: buildDisciplineReport, buildStudentHistory: buildStudentHistory, buildConductLetter: buildConductLetter, buildSemesterSummary: buildSemesterSummary, buildConductOverview: buildConductOverview, buildAbsenceDoc: buildAbsenceDoc, buildSlipDoc: buildSlipDoc, thDigits: thDigits };
+      // 8) หนังสือแจ้งผู้ปกครอง ขาด/ลา/มาสาย (ครั้งที่ 1, ครั้งที่ 2, เชิญผู้ปกครอง) — ฉบับละ 1 หน้า + ใบตอบรับ
+      function buildAttLetters(list, meta) {
+        var TH_MF = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+        var st = meta.steps || [3, 5, 7], sem = thDigits(meta.sem), yr = thDigits(meta.ay), dp = String(meta.date || '').split('-');
+        var dateTh = dp.length === 3 ? thDigits(+dp[2]) + ' ' + TH_MF[(+dp[1]) - 1] + ' ' + thDigits(+dp[0] + 543) : '';
+        var B = 30, ind = { firstLine: 720 };
+        function p(text, o) { o = o || {}; return para(text, { size: o.size || B, bold: o.bold, align: o.align, indent: o.indent, after: o.after === undefined ? 60 : o.after, before: o.before, keepNext: o.keepNext }); }
+        var kids = [];
+        list.forEach(function (r, i) {
+          var g = +r.stage, cnt = function (n) { return thDigits(n) + ' ครั้ง'; }, d = r.dates || {};
+          var head = g === 3 ? 'หนังสือเชิญผู้ปกครอง' : 'หนังสือแจ้งเตือนผู้ปกครอง (ครั้งที่ ' + thDigits(g) + ')';
+          var first = new D.Paragraph({ alignment: C, pageBreakBefore: i > 0, spacing: { before: 0, after: 0 }, children: runs(head, { size: 36, bold: true }) });
+          var tr = [['ประเภท', 'จำนวน', 'วันที่']];
+          [['ขาดเรียน', r.absent, d.absent], ['ลา/ป่วย', r.leave, d.leave], ['มาสาย', r.late, d.late]].forEach(function (x) { tr.push([x[0], cnt(+x[1] || 0), (+x[1] ? thDigits(datesByMonth(x[2])) : '-')]); });
+          tr.push(['รวม', cnt(+r.total || 0), '']);
+          var why = g === 1
+            ? 'ตามมาตรการของโรงเรียน เมื่อนักเรียนขาดเรียน ลา หรือมาสายรวมครบ ' + thDigits(st[0]) + ' ครั้ง โรงเรียนจะแจ้งเตือนผู้ปกครองเป็นครั้งที่ ๑ หากครบ ' + thDigits(st[1]) + ' ครั้ง จะแจ้งเตือนครั้งที่ ๒ และหากครบ ' + thDigits(st[2]) + ' ครั้ง จะเชิญผู้ปกครองมาพบที่โรงเรียน'
+            : g === 2
+            ? 'ซึ่งครบ ' + thDigits(st[1]) + ' ครั้งตามมาตรการของโรงเรียน โรงเรียนจึงแจ้งเตือนผู้ปกครองเป็นครั้งที่ ๒ (ได้แจ้งเตือนครั้งที่ ๑ ไปแล้ว) และหากนักเรียนขาดเรียน ลา หรือมาสายรวมครบ ' + thDigits(st[2]) + ' ครั้ง โรงเรียนจะเชิญผู้ปกครองมาพบที่โรงเรียน'
+            : 'ซึ่งครบ ' + thDigits(st[2]) + ' ครั้งตามมาตรการของโรงเรียน (ได้แจ้งเตือนผู้ปกครองไปแล้ว ๒ ครั้ง) จึงขอเชิญผู้ปกครองมาพบครูประจำชั้นและฝ่ายปกครอง ในวันที่ ............................................ เวลา .................. น. ณ ห้องฝ่ายปกครอง โรงเรียนธนาคารออมสิน เพื่อร่วมกันหาแนวทางช่วยเหลือและแก้ไขปัญหาการมาเรียนของนักเรียน';
+          kids.push(first);
+          kids.push(p('โรงเรียนธนาคารออมสิน อำเภอบางสะพาน จังหวัดประจวบคีรีขันธ์ ๗๗๒๓๐', { align: R, after: 0, before: 120 }));
+          kids.push(p('วันที่ ' + dateTh, { align: R, after: 120 }));
+          kids.push(p('เรื่อง   ' + (g === 3 ? 'เชิญผู้ปกครองมาพบ เรื่องการขาดเรียน ลา และมาสายของนักเรียน' : 'แจ้งการขาดเรียน ลา และมาสายของนักเรียน (ครั้งที่ ' + thDigits(g) + ')'), { after: 40 }));
+          kids.push(p('เรียน   ผู้ปกครองของ ' + r.name + '  นักเรียนชั้น ' + thDigits(r.className), { after: 120 }));
+          kids.push(p('ด้วยโรงเรียนธนาคารออมสินได้ตรวจสอบการมาเรียนของ ' + r.name + ' นักเรียนชั้น ' + thDigits(r.className) + ' ในภาคเรียนที่ ' + sem + ' ปีการศึกษา ' + yr + ' พบว่านักเรียนขาดเรียน ลา และมาสาย รวม ' + cnt(+r.total || 0) + ' ดังนี้', { indent: ind, align: J, after: 80 }));
+          kids.push(table(tr, [1700, 1400, 6300], { header: true, center: [0, 1], boldRows: [tr.length - 1] }));
+          kids.push(p(why, { indent: ind, align: g === 3 ? undefined : J, before: 100 }));   // ฉบับเชิญมีเส้นประยาว จัดชิดซ้ายจะไม่มีช่องว่างแปลกๆ
+          kids.push(p(g === 3 ? 'จึงเรียนมาเพื่อโปรดมาพบตามวันและเวลาดังกล่าว หากไม่สะดวกโปรดติดต่อครูประจำชั้นเพื่อนัดหมายใหม่' : 'จึงเรียนมาเพื่อโปรดทราบ และขอความร่วมมือผู้ปกครองช่วยกำกับดูแลให้นักเรียนมาเรียนสม่ำเสมอและตรงเวลา', { indent: ind, after: 160 }));
+          kids.push(p('ขอแสดงความนับถือ', { align: C, indent: { left: 4200 }, after: 220, keepNext: true }));
+          var sg = g === 3
+            ? [['ลงชื่อ...............................', 'ลงชื่อ...............................', 'ลงชื่อ...............................'],
+               ['(...............................)\nครูประจำชั้น', '(' + SIGNERS[0][0] + ')\n' + SIGNERS[0][1], '(' + SIGNERS[1][0] + ')\nรองผู้อำนวยการ']]
+            : [['ลงชื่อ.......................................', 'ลงชื่อ.......................................'],
+               ['(.......................................)\nครูประจำชั้น', '(' + SIGNERS[0][0] + ')\n' + SIGNERS[0][1]]];
+          kids.push(table(sg, g === 3 ? [3130, 3130, 3140] : [4700, 4700], { noBorder: true, center: g === 3 ? [0, 1, 2] : [0, 1] }));
+          kids.push(p('✂ - - - - - - - - - - - - - - - - - - - - (ตัดตามรอยประ ส่งคืนครูประจำชั้น) - - - - - - - - - - - - - - - - - - - -', { align: C, size: 22, before: 200, after: 80 }));
+          kids.push(p('ใบตอบรับ' + (g === 3 ? 'หนังสือเชิญผู้ปกครอง' : 'หนังสือแจ้งเตือน (ครั้งที่ ' + thDigits(g) + ')'), { bold: true, size: 28, after: 40 }));
+          kids.push(p('ข้าพเจ้า ................................................................ ผู้ปกครองของ ' + r.name + ' ชั้น ' + thDigits(r.className) + ' ได้รับทราบ' + (g === 3 ? 'หนังสือเชิญผู้ปกครองแล้ว' : 'การแจ้งเตือนครั้งที่ ' + thDigits(g) + ' แล้ว'), { size: 28, after: 40 }));
+          if (g === 3) kids.push(p('☐ จะมาพบตามวันและเวลาที่นัดหมาย    ☐ ไม่สะดวก ขอนัดใหม่วันที่ ....................', { size: 28, after: 40 }));
+          kids.push(p('ลงชื่อ ................................. ผู้ปกครอง   วันที่ ....../....../......   โทร .................', { size: 28, after: 0 }));
+        });
+        return new D.Document({ styles: { default: { document: { run: { font: FONT, size: B } } } },
+          sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 850, bottom: 700, left: 1134, right: 1134 } } }, children: kids }] });
+      }
+
+      return { buildDisciplineReport: buildDisciplineReport, buildStudentHistory: buildStudentHistory, buildConductLetter: buildConductLetter, buildSemesterSummary: buildSemesterSummary, buildConductOverview: buildConductOverview, buildAbsenceDoc: buildAbsenceDoc, buildSlipDoc: buildSlipDoc, buildAttLetters: buildAttLetters, thDigits: thDigits };
     }
 
     var DOCX_CDN = 'https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';
@@ -5584,6 +5824,274 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     }
     // SLIPS-END>>>
 
+    // <<<LETTERS-BEGIN
+    // ==================== หนังสือแจ้งผู้ปกครองตามมาตรการ ขาด/ลา/มาสาย (แพตช์ 17) ====================
+    // ครบ 3 = แจ้งเตือนครั้งที่ 1 · ครบ 5 = แจ้งเตือนครั้งที่ 2 · ครบ 7 = เชิญผู้ปกครอง (นับรวมในภาคเรียน · พิมพ์ตามลำดับ)
+    const LT_PATCH_MSG = 'ฐานข้อมูลยังไม่รองรับหนังสือแจ้งผู้ปกครอง กรุณารันไฟล์ supabase-patch17.sql ใน Supabase ก่อน';
+    const LT_NAME = ['หนังสือแจ้งเตือนครั้งที่ 1', 'หนังสือแจ้งเตือนครั้งที่ 2', 'หนังสือเชิญผู้ปกครอง'];
+    const LT_SHORT = ['แจ้งเตือน 1', 'แจ้งเตือน 2', 'เชิญผู้ปกครอง'];
+    const lt = { rows: [], ay: '', sem: '', steps: [3, 5, 7], today: '', filter: 'pending', cls: '', q: '', loading: false, err: '', busy: false };
+    const ltErr = (res, dflt) => { const m = (res && (res.message || res.error)) || dflt; return /ไม่รู้จัก action/.test(m) ? LT_PATCH_MSG : m; };
+    const ltKey = (r) => r.className + '|' + r.name;
+    function ltOpen() {
+      lt.filter = 'pending'; lt.q = ''; lt.cls = '';
+      showView('view-letters'); window.scrollTo(0, 0);
+      ltLoad();
+    }
+    function ltLoad(quiet) {
+      const live = freshCall('letters');
+      lt.loading = !quiet; lt.err = '';
+      if (!quiet) ltRenderAll();
+      return callAPI('getLetterQueue', { password: currentDisciplineAuth }).then(res => {
+        if (!live()) return;
+        lt.loading = false;
+        if (!res || !res.success) { lt.err = ltErr(res, 'โหลดข้อมูลไม่สำเร็จ'); lt.rows = []; ltRenderAll(); return; }
+        lt.rows = res.rows || []; lt.ay = res.ay; lt.sem = res.semester; lt.steps = res.steps || [3, 5, 7]; lt.today = res.today || '';
+        ltRenderAll(); ltMenuBadge(lt.rows.filter(r => r.next).length);
+      }).catch(() => { if (!live()) return; lt.loading = false; lt.err = 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'; ltRenderAll(); });
+    }
+    function ltStats() {
+      const r = lt.rows, inCls = (x) => !lt.cls || x.className === lt.cls;
+      return { pending: r.filter(x => x.next && inCls(x)).length, done: r.filter(x => !x.next && x.printedMax > 0 && inCls(x)).length, all: r.filter(inCls).length,
+               s: [1, 2, 3].map(g => r.filter(x => x.next === g && inCls(x)).length) };
+    }
+    function ltVisible() {
+      const q = lt.q.trim().toLowerCase();
+      return lt.rows.filter(r => (!lt.cls || r.className === lt.cls)
+        && (lt.filter === 'all' || (lt.filter === 'pending' ? !!r.next : (!r.next && r.printedMax > 0)))
+        && (!q || r.name.toLowerCase().includes(q)));
+    }
+    function ltRenderAll() { ltRenderBar(); ltRenderHero(); ltRenderTools(); ltRenderList(); }
+    function ltRenderBar() {
+      const n = ltVisible().filter(r => r.next).length;
+      document.getElementById('lt-actions').innerHTML =
+        `<button type="button" class="slx-btn slx-btn-main lt-btn-main" data-lt="printall"${n && !lt.loading ? '' : ' disabled'}>🖨️<span class="slx-hide-sm"> พิมพ์ที่รอ</span> (${n})</button>` +
+        `<button type="button" class="slx-btn lt-btn" data-lt="hist">🕘<span class="slx-hide-sm"> ประวัติ</span></button>` +
+        `<button type="button" class="slx-btn lt-btn" data-lt="reload" aria-label="โหลดใหม่">↻</button>`;
+    }
+    function ltRenderHero() {
+      const st = ltStats(), sem = lt.sem || currentSemester, ay = lt.ay || currentAY, dash = lt.loading || lt.err;
+      const tiles = [[dash ? '–' : st.pending, 'รอพิมพ์'], [dash ? '–' : st.s[0], 'แจ้งเตือน 1'], [dash ? '–' : st.s[1], 'แจ้งเตือน 2'], [dash ? '–' : st.s[2], 'เชิญผู้ปกครอง']];
+      document.getElementById('lt-hero').innerHTML = `<span class="slx-orb" aria-hidden="true"></span>
+        <p class="slx-kick">🛡️ ฝ่ายปกครอง · ATTENDANCE LETTERS</p>
+        <h2 class="slx-title">หนังสือแจ้งผู้ปกครอง</h2>
+        <p class="slx-sub">ขาดเรียน + ลา + มาสาย รวมกัน · ภาคเรียนที่ ${escHtml(sem)}/${escHtml(ay)}</p>
+        <div class="lt-rule"><span><b>${lt.steps[0]}</b> ครั้ง → แจ้งเตือนครั้งที่ 1</span><span><b>${lt.steps[1]}</b> ครั้ง → แจ้งเตือนครั้งที่ 2</span><span><b>${lt.steps[2]}</b> ครั้ง → เชิญผู้ปกครอง</span></div>
+        <div class="slx-tiles">${tiles.map(([v, l], i) => `<div class="slx-tile lt-t${i}"><b class="tabular">${v}</b><small>${l}</small></div>`).join('')}</div>`;
+    }
+    function ltRenderTools() {
+      const st = ltStats(), esc = escHtml, box = document.getElementById('lt-tools');
+      const F = [['pending', 'รอพิมพ์', st.pending], ['done', 'พิมพ์แล้ว', st.done], ['all', 'ทั้งหมด', st.all]];
+      const classes = Array.from(new Set(lt.rows.map(r => r.className))).sort((a, b) => a.localeCompare(b, 'th', { numeric: true }));
+      box.innerHTML = `<div class="slx-row"><label class="slx-pick">ห้อง <select class="slx-sel" id="lt-cls"><option value="">ทุกห้อง</option>${ALL_CLASSES.concat(classes.filter(c => !ALL_CLASSES.includes(c))).map(c => `<option value="${esc(c)}"${c === lt.cls ? ' selected' : ''}>${esc(c)}${lt.rows.some(r => r.className === c && r.next) ? ' •' : ''}</option>`).join('')}</select></label>
+          <label class="slx-search"><span aria-hidden="true">🔍</span><input id="lt-q" type="search" placeholder="ค้นหาชื่อ" value="${esc(lt.q)}" autocomplete="off"></label></div>
+        <div class="slx-filters">${F.map(([k, l, n]) => `<button type="button" class="slx-f" data-f="${k}" data-on="${lt.filter === k ? 1 : 0}">${l} <b>${n}</b></button>`).join('')}</div>`;
+    }
+    const ltDm = (iso) => { const p = String(iso || '').split('-'); return p.length < 3 ? '' : (+p[2]) + ' ' + TH_MON_SHORT[(+p[1]) - 1]; };   // "18 พ.ย."
+    function ltStepHtml(r, g) {
+      const th = lt.steps[g - 1], pr = (r.printed || []).find(x => +x.stage === g);
+      if (pr) return `<span class="lt-step lt-s-done"><i>✓</i><b>${LT_SHORT[g - 1]}</b><small>พิมพ์ ${pr.at ? escHtml(ltDm(localDateStr(new Date(+pr.at)))) : 'แล้ว'}</small></span>`;
+      if (r.next === g) return `<span class="lt-step lt-s-now"><i>${g}</i><b>${LT_SHORT[g - 1]}</b><small>รอพิมพ์</small></span>`;
+      if (r.total >= th) return `<span class="lt-step lt-s-wait"><i>${g}</i><b>${LT_SHORT[g - 1]}</b><small>ครบแล้ว</small></span>`;
+      return `<span class="lt-step lt-s-lock"><i>${g}</i><b>${LT_SHORT[g - 1]}</b><small>อีก ${th - r.total} ครั้ง</small></span>`;
+    }
+    function ltCardHtml(r) {
+      const esc = escHtml, g = r.next, k = esc(ltKey(r));
+      const on = g ? r.reachedOn && r.reachedOn[g - 1] : '';
+      const ahead = g && r.reached > g ? `<div class="lt-ahead">⚡ ครบเกณฑ์${LT_NAME[r.reached - 1].replace('หนังสือ', '')}แล้วด้วย · พิมพ์ฉบับนี้ก่อน แล้วระบบจะขึ้นฉบับถัดไปให้</div>` : '';
+      const act = g ? `<div class="lt-act"><button type="button" class="lt-print" data-print="${k}" aria-label="พิมพ์${LT_NAME[g - 1]}">🖨️ พิมพ์${LT_SHORT[g - 1]}</button><button type="button" class="lt-done" data-done="${k}">✓ พิมพ์แล้ว</button></div>`
+        : `<div class="lt-act lt-act-quiet">${r.printedMax >= 3 ? '✅ ดำเนินการครบทุกฉบับแล้ว' : `รอให้ครบ ${lt.steps[r.printedMax]} ครั้ง (ตอนนี้ ${r.total})`}</div>`;
+      const undo = r.printedMax > 0 ? `<button type="button" class="lt-undo" data-undo="${k}">ยกเลิก "พิมพ์แล้ว" ของ${LT_SHORT[r.printedMax - 1]}</button>` : '';
+      return `<div class="lt-card" data-state="${g ? 'now' : r.printedMax >= 3 ? 'end' : 'done'}" data-k="${k}">
+        <div class="lt-top"><span class="lt-av" aria-hidden="true">${esc((r.name.replace(/^(นางสาว|นาย|นาง|เด็กชาย|เด็กหญิง)/, '').trim() || r.name).charAt(0))}</span>
+          <span class="lt-id"><b>${esc(r.name)}</b><small>${esc(r.className)}${r.onRoster === false ? ' · ไม่อยู่ในรายชื่อแล้ว' : ''}${on ? ' · ครบเมื่อ ' + esc(ltDm(on)) : ''}</small></span>
+          <span class="lt-total"><b class="tabular">${r.total}</b><small>ครั้ง</small></span></div>
+        <div class="lt-chips"><span class="lt-c-ab">ขาด ${r.absent}</span><span class="lt-c-le">ลา ${r.leave}</span><span class="lt-c-la">สาย ${r.late}</span></div>
+        <div class="lt-steps">${[1, 2, 3].map(x => ltStepHtml(r, x)).join('')}</div>
+        ${ahead}${act}${undo ? `<div class="lt-foot">${undo}</div>` : ''}
+      </div>`;
+    }
+    function ltRenderList() {
+      const box = document.getElementById('lt-list');
+      if (lt.loading) { box.innerHTML = '<div class="slx-grid">' + '<div class="slx-sk lt-sk"></div>'.repeat(4) + '</div>'; return; }
+      if (lt.err) { box.innerHTML = `<div class="slx-empty slx-err"><b>⚠️ ${escHtml(lt.err)}</b><span>กดปุ่ม ↻ ด้านบนเพื่อลองใหม่</span></div>`; return; }
+      const rows = ltVisible();
+      if (!rows.length) {
+        box.innerHTML = `<div class="slx-empty lt-empty"><b>${lt.filter === 'pending' ? '🎉 ไม่มีหนังสือรอพิมพ์' : 'ไม่มีรายชื่อ'}</b><span>${lt.filter === 'pending' ? 'เมื่อครูเช็คชื่อแล้วมีนักเรียนครบเกณฑ์ จะขึ้นที่นี่ให้เอง' : 'ลองเปลี่ยนตัวกรองหรือห้อง'}</span></div>`;
+        return;
+      }
+      box.innerHTML = `<div class="slx-grid lt-grid">${rows.map(ltCardHtml).join('')}</div><p class="slx-foot">นับ ขาดเรียน + ลา/ป่วย + มาสาย ตั้งแต่ต้นภาคเรียน · ข้อมูล ณ ${escHtml(thDateShort(lt.today))}</p>`;
+    }
+    const ltFind = (k) => lt.rows.find(r => ltKey(r) === k);
+    async function ltPrint(rows) {
+      rows = rows.filter(r => r && r.next);
+      if (!rows.length || lt.busy) return;
+      lt.busy = true;
+      const items = rows.map(r => ({ className: r.className, name: r.name, stage: r.next }));
+      const kinds = [1, 2, 3].map(g => [g, rows.filter(r => r.next === g).length]).filter(x => x[1]).map(([g, n]) => `${LT_SHORT[g - 1]} ${n}`).join(' · ');
+      try {
+        MySwal.fire({ title: 'กำลังสร้างหนังสือ...', html: `${rows.length} ฉบับ · กรุณารอสักครู่`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        const B = await loadDocx();
+        const name = rows.length === 1 ? `${LT_NAME[rows[0].next - 1]}_${rows[0].name}_${rows[0].className}`.replace(/[\\/:*?"<>|\s]+/g, '-') : `หนังสือแจ้งผู้ปกครอง_${rows.length}ฉบับ_${lt.today || localDateStr()}`;
+        await presentDocx(B.buildAttLetters(rows.map(r => Object.assign({ stage: r.next }, r)), { ay: lt.ay, sem: lt.sem, date: lt.today || localDateStr(), steps: lt.steps }), name,
+          `<p class="text-sm text-gray-500">${rows.length} ฉบับ (${kinds}) · ฉบับละ 1 หน้า พร้อมใบตอบรับท้ายหน้า<br>กดดาวน์โหลดแล้วสั่งพิมพ์ได้เลย</p>`);
+      } catch (err) { lt.busy = false; MySwal.fire('ผิดพลาด', docxErrText(err), 'error'); return; }
+      lt.busy = false;
+      const r = await edFire('letter', { html: edHero('🖨️', 'พิมพ์เรียบร้อยแล้วหรือยัง?', rows.length === 1 ? `${escHtml(rows[0].name)} · ${LT_NAME[rows[0].next - 1]}` : `${rows.length} ฉบับ (${escHtml(kinds)})`) +
+          `<div class="ed-body"><div class="pw-note" style="margin:0">กด "พิมพ์แล้ว" เมื่อพิมพ์ออกมาเรียบร้อย ระบบจะนับต่อไปยังฉบับถัดไป · ถ้ายังไม่ได้พิมพ์ รายชื่อจะรออยู่ในคิวเหมือนเดิม</div></div>`,
+        confirmButtonText: '✓ พิมพ์แล้ว', cancelButtonText: 'ยังไม่ได้พิมพ์' });
+      if (r && r.isConfirmed) await ltMark(items, true);
+    }
+    async function ltMark(items, printed) {
+      if (!items.length) return;
+      MySwal.fire({ title: printed ? 'กำลังบันทึกว่าพิมพ์แล้ว...' : 'กำลังยกเลิก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      let res; try { res = await callAPI('markLetters', { password: currentDisciplineAuth, printed, items, semester: lt.sem, academicYear: lt.ay }); } catch (e) { res = null; }
+      if (!res || !res.success) { MySwal.fire('ผิดพลาด', ltErr(res, 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'), 'error'); return; }
+      const sk = res.skipped || [];
+      if (sk.length) MySwal.fire({ icon: res.done ? 'warning' : 'info', title: res.done ? `บันทึกแล้ว ${res.done} ฉบับ` : 'ไม่มีอะไรเปลี่ยน', html: sk.map(x => `<div class="text-sm">${escHtml(x.name)} — ${escHtml(x.reason)}</div>`).join('') });
+      else MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: printed ? `พิมพ์แล้ว ${res.done} ฉบับ` : 'ยกเลิกแล้ว', text: printed ? 'ระบบนับต่อไปยังฉบับถัดไปให้แล้ว' : 'กลับไปรอพิมพ์ฉบับนี้', showConfirmButton: false, timer: 2600, timerProgressBar: true });
+      await ltLoad(true);
+    }
+    // ป้ายตัวเลขบนเมนูฝ่ายปกครอง (โหลดเบาๆ เมื่อเปิดเมนู)
+    let ltBadgeAt = 0, ltBadgeN = null;
+    function ltMenuBadge(n) {
+      const paint = (v) => { const el = document.getElementById('dm-badge-letters'); if (!el) return; el.hidden = !(v > 0); el.textContent = v > 99 ? '99+' : String(v); el.title = 'รอพิมพ์ ' + v + ' ฉบับ'; };
+      if (typeof n === 'number') { ltBadgeN = n; ltBadgeAt = Date.now(); paint(n); return; }
+      if (ltBadgeN != null) paint(ltBadgeN);
+      if (!currentDisciplineAuth || Date.now() - ltBadgeAt < 60000) return;
+      ltBadgeAt = Date.now();
+      callAPI('getLetterQueue', { password: currentDisciplineAuth }).then(res => {
+        if (!res || !res.success) return;
+        ltBadgeN = (res.rows || []).filter(r => r.next).length; paint(ltBadgeN);
+      }).catch(() => {});
+    }
+    // หลังครูเช็คชื่อ: ถ้ามีนักเรียนเพิ่งครบเกณฑ์ (ในวันที่เพิ่งบันทึก) แจ้งให้รู้ทันที
+    function ltAfterAttendance(cls, dateStr) {
+      return callAPI('getLetterAlerts', { className: cls, dateStr, password: currentTeacherAuth }).then(res => {
+        if (!res || !res.success) return;
+        const fresh = (res.rows || []).filter(r => r.newOn);
+        if (!fresh.length) return;
+        ltBadgeAt = 0;
+        const canOpen = !!currentDisciplineAuth;
+        return edFire('letter', { html: edHero('📨', 'ครบเกณฑ์หนังสือแจ้งผู้ปกครอง', `ห้อง ${escHtml(cls)} · บันทึกการเช็คชื่อเรียบร้อยแล้ว`) +
+            `<div class="ed-body"><div class="lt-alert">${fresh.map(r => `<div class="lt-al"><b>${escHtml(r.name)}</b><span>รวม ${r.total} ครั้ง → <em>${LT_NAME[r.next - 1]}</em></span></div>`).join('')}</div>
+            <div class="pw-note" style="margin:0">รายชื่อนี้เข้าคิวรอพิมพ์ของฝ่ายปกครองให้อัตโนมัติแล้ว${canOpen ? '' : ' (ไม่ต้องทำอะไรเพิ่ม)'}</div></div>`,
+          confirmButtonText: canOpen ? '📨 เปิดคิวหนังสือ' : 'รับทราบ', showCancelButton: canOpen, cancelButtonText: 'ปิด' }).then(r => { if (canOpen && r && r.isConfirmed) ltOpen(); });
+      }).catch(() => {});
+    }
+    // ศูนย์งาน: แถบเตือนด้านบน
+    function ltWorkCenterBanner() {
+      if (!currentDisciplineAuth) return;
+      callAPI('getLetterQueue', { password: currentDisciplineAuth }).then(res => {
+        const old = document.getElementById('wc-letters'); if (old) old.remove();
+        if (!res || !res.success) return;
+        const n = (res.rows || []).filter(r => r.next).length;
+        ltMenuBadge(n);
+        if (!n) return;
+        const box = document.getElementById('wc-container'); if (!box) return;
+        const b = document.createElement('button'); b.type = 'button'; b.id = 'wc-letters'; b.className = 'lt-wc';
+        b.innerHTML = `<span class="lt-wc-ico" aria-hidden="true">📨</span><span class="lt-wc-t"><b>หนังสือแจ้งผู้ปกครองรอพิมพ์ ${n} ฉบับ</b><small>นักเรียนขาด/ลา/สาย ครบเกณฑ์ ${lt.steps.join(' · ')} ครั้ง · แตะเพื่อเปิดคิว</small></span><span class="lt-wc-go" aria-hidden="true">›</span>`;
+        b.addEventListener('click', ltOpen);
+        box.prepend(b);
+      }).catch(() => {});
+    }
+    document.addEventListener('click', (e) => {
+      const view = e.target.closest('#view-letters'); if (!view) return;
+      const b = e.target.closest('[data-lt],[data-print],[data-done],[data-undo],.slx-f'); if (!b) return;
+      if (b.dataset.lt === 'reload') ltLoad();
+      else if (b.dataset.lt === 'hist') showAuditLog('letter', null, 'ประวัติการพิมพ์หนังสือ', 'การกด "พิมพ์แล้ว" และ "ยกเลิก" 150 ครั้งล่าสุด');
+      else if (b.dataset.lt === 'printall') ltPrint(ltVisible().filter(r => r.next));
+      else if (b.dataset.print) ltPrint([ltFind(b.dataset.print)]);
+      else if (b.dataset.done) { const r = ltFind(b.dataset.done); if (r && r.next) ltMark([{ className: r.className, name: r.name, stage: r.next }], true); }
+      else if (b.dataset.undo) {
+        const r = ltFind(b.dataset.undo); if (!r || !r.printedMax) return;
+        MySwal.fire({ icon: 'question', title: 'ยกเลิก "พิมพ์แล้ว"?', html: `${escHtml(r.name)} · ${LT_NAME[r.printedMax - 1]}<br><span class="text-sm text-gray-500">ฉบับนี้จะกลับไปรอพิมพ์อีกครั้ง</span>`, showCancelButton: true, confirmButtonText: 'ยกเลิกการพิมพ์', cancelButtonText: 'ไม่ใช่', confirmButtonColor: '#e11d48' })
+          .then(x => { if (x.isConfirmed) ltMark([{ className: r.className, name: r.name, stage: r.printedMax }], false); });
+      }
+      else if (b.classList.contains('slx-f')) { lt.filter = b.dataset.f; ltRenderAll(); }
+    });
+    document.addEventListener('change', (e) => { if (e.target && e.target.id === 'lt-cls') { lt.cls = e.target.value; ltRenderAll(); } });
+    document.addEventListener('input', (e) => { if (e.target && e.target.id === 'lt-q') { lt.q = e.target.value; ltRenderBar(); ltRenderList(); } });
+    // LETTERS-END>>>
+
+    // <<<PWA-BEGIN — ติดตั้งเป็นแอป (ไอคอนบนหน้าจอมือถือ/คอม)
+    let pwaPrompt = null;
+    function pwaStandalone() {
+      try { return window.navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some(m => window.matchMedia && matchMedia('(display-mode: ' + m + ')').matches); } catch (e) { return false; }
+    }
+    function pwaEnv() {
+      const ua = navigator.userAgent || '';
+      const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      return {
+        ios, android: /Android/i.test(ua),
+        inapp: /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|MicroMessenger|KAKAOTALK/i.test(ua),
+        line: /\bLine\//i.test(ua),
+        samsung: /SamsungBrowser/i.test(ua),
+        iosOther: ios && /CriOS|FxiOS|EdgiOS/i.test(ua),
+        mac: !ios && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg\//.test(ua)
+      };
+    }
+    function pwaSync() {
+      const hide = pwaStandalone();
+      document.querySelectorAll('[data-pwa-btn]').forEach(b => { b.hidden = hide; });
+    }
+    window.addEventListener('beforeinstallprompt', (e) => { pwaPrompt = e; pwaSync(); });
+    window.addEventListener('appinstalled', () => {
+      pwaPrompt = null; pwaSync();
+      try { MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'ติดตั้งแอปแล้ว', text: 'หาไอคอน "ฝ่ายปกครอง" บนหน้าจอได้เลย', showConfirmButton: false, timer: 3500 }); } catch (e) {}
+    });
+    async function pwaInstall() {
+      if (pwaStandalone()) return;
+      const p = pwaPrompt;
+      if (p) {
+        pwaPrompt = null;
+        try {
+          await p.prompt();
+          const c = await p.userChoice;
+          if (c && c.outcome === 'accepted') return;
+          return;
+        } catch (e) { /* เบราว์เซอร์ไม่ยอมให้เปิดหน้าต่างติดตั้งซ้ำ → แสดงวิธีทำเองแทน */ }
+      }
+      pwaGuide();
+    }
+    const PWA_STEPS = {
+      ios: ['แตะปุ่ม <span class="k">แชร์ ⬆︎</span> (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่างจอ — iPad อยู่มุมขวาบน', 'เลื่อนลงแล้วแตะ <span class="k">เพิ่มไปยังหน้าจอโฮม</span>', 'แตะ <span class="k">เพิ่ม</span> มุมขวาบน — ไอคอนตราโรงเรียนจะอยู่บนหน้าจอ'],
+      iosOther: ['แตะปุ่ม <span class="k">แชร์ ⬆︎</span> ที่ช่องที่อยู่เว็บ (หรือในเมนู <span class="k">⋯</span>)', 'แตะ <span class="k">เพิ่มไปยังหน้าจอโฮม</span>', 'แตะ <span class="k">เพิ่ม</span> — ถ้าไม่มีเมนูนี้ ให้เปิดลิงก์ใน Safari แล้วทำแบบเดียวกัน'],
+      android: ['แตะ <span class="k">⋮</span> มุมขวาบนของ Chrome', 'แตะ <span class="k">ติดตั้งแอป</span> หรือ <span class="k">เพิ่มลงในหน้าจอหลัก</span>', 'แตะ <span class="k">ติดตั้ง</span> — ไอคอนจะอยู่บนหน้าจอและในลิ้นชักแอป'],
+      samsung: ['แตะ <span class="k">☰</span> มุมขวาล่าง', 'แตะ <span class="k">เพิ่มหน้าไปยัง</span> → <span class="k">หน้าจอหลัก</span>', 'แตะ <span class="k">เพิ่ม</span>'],
+      desktop: ['ดูที่ช่องที่อยู่เว็บด้านขวา — คลิกไอคอน <span class="k">ติดตั้ง ⊕</span> (รูปจอมีลูกศร)', 'ถ้าไม่เห็น: คลิก <span class="k">⋮</span> → <span class="k">แคสต์ บันทึก และแชร์</span> → <span class="k">ติดตั้งหน้าเว็บเป็นแอป</span>', 'คลิก <span class="k">ติดตั้ง</span> — จะมีไอคอนบนเดสก์ท็อป/แถบงาน เปิดเป็นหน้าต่างแยก'],
+      mac: ['เมนู <span class="k">ไฟล์</span> → <span class="k">เพิ่มไปยัง Dock</span> (Safari 17 ขึ้นไป)', 'คลิก <span class="k">เพิ่ม</span> — ไอคอนจะอยู่บน Dock']
+    };
+    function pwaGuideHtml(kind, env) {
+      const tabs = (env.ios || env.android) ? '' : `<div class="pwa-tabs" role="group" aria-label="เลือกอุปกรณ์">${[['desktop', '💻 คอม'], ['android', '🤖 Android'], ['ios', '📱 iPhone/iPad']].map(([k, t]) => `<button type="button" data-pwa-tab="${k}" aria-pressed="${k === kind || (kind === 'mac' && k === 'desktop')}">${t}</button>`).join('')}</div>`;
+      const warn = env.inapp ? `<div class="pwa-warn">⚠️ ตอนนี้เปิดอยู่ใน${env.line ? ' LINE' : 'แอปแชต/โซเชียล'} ซึ่งติดตั้งไม่ได้ — แตะ <span class="k">${env.ios ? '⋯ / แชร์' : '⋮'}</span> แล้วเลือก <span class="k">เปิดใน${env.ios ? ' Safari' : 'เบราว์เซอร์'}</span> ก่อน แล้วทำตามขั้นตอนด้านล่าง</div>` : '';
+      const list = (PWA_STEPS[kind] || PWA_STEPS.desktop).map(t => `<li>${t}</li>`).join('');
+      return `<div class="pwa-g">${tabs}<div class="pwa-why"><span>⚡ เปิดเร็วจากไอคอน</span><span>🖥️ เต็มจอ ไม่มีแถบเว็บ</span><span>🔄 อัปเดตเองเสมอ</span></div>${warn}<ol>${list}</ol><div class="pwa-note">ไม่ต้องโหลดจาก App Store/Play Store · ใช้รหัสผ่านเดิม</div></div>`;
+    }
+    function pwaGuide() {
+      const env = pwaEnv();
+      const kind = env.ios ? (env.iosOther ? 'iosOther' : 'ios') : env.samsung ? 'samsung' : env.android ? 'android' : env.mac ? 'mac' : 'desktop';
+      return edFire('app', {
+        html: edHero('📲', 'ติดตั้งเป็นแอป', env.ios ? 'iPhone / iPad · ทำครั้งเดียว ใช้ได้ตลอด' : env.android ? 'Android · ทำครั้งเดียว ใช้ได้ตลอด' : 'ทำครั้งเดียว ใช้ได้ตลอด') + `<div class="ed-body"><div id="pwa-body">${pwaGuideHtml(kind, env)}</div></div>`,
+        confirmButtonText: 'เข้าใจแล้ว', showCancelButton: false,
+        didOpen: (el) => {
+          el.addEventListener('click', (ev) => {
+            const b = ev.target.closest('[data-pwa-tab]'); if (!b) return;
+            const box = el.querySelector('#pwa-body'); if (box) box.innerHTML = pwaGuideHtml(b.dataset.pwaTab, env);
+          });
+        }
+      });
+    }
+    (function pwaBoot() {
+      pwaSync();
+      try { const mq = window.matchMedia && matchMedia('(display-mode: standalone)'); if (mq && mq.addEventListener) mq.addEventListener('change', pwaSync); } catch (e) {}
+      if ('serviceWorker' in navigator && window.isSecureContext && /^https:$/.test(location.protocol)) {
+        const reg = () => { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} };
+        if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg, { once: true });
+      }
+    })();
+    // PWA-END>>>
+
     // <<<STUDENTUI-BEGIN
     // ==================== หน้านักเรียน: เลือกห้องด้วยปุ่ม + ค้นหาชื่อ ====================
     // ช่อง select เดิม (#studentSearchClass / #studentSearchName) ยังอยู่ (ซ่อนจากสายตา) เป็นแหล่งค่าจริงของ searchStudent()
@@ -6220,7 +6728,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
             icon: 'success', title: 'บันทึกสำเร็จ! ⏰',
             html: `<strong>${escHtml(name)}</strong> (${escHtml(className)})<br>มาสาย เวลา ${escHtml(time)} น.<br><span class="${isBackdated ? 'text-orange-600 font-bold' : 'text-gray-500'}">วันที่ ${formatThaiDate(targetDate)}${isBackdated ? ' (ย้อนหลัง)' : ''}</span>`,
             confirmButtonColor: '#f97316', timer: isBackdated ? 3500 : 2500, showConfirmButton: false
-          });
+          }).then(() => ltAfterAttendance(className, targetDate));
         } else {
           return MySwal.fire('ผิดพลาด', res.message, 'error');
         }
@@ -6380,7 +6888,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       }
       const btn = document.getElementById('btn-save-attendance');
       if (!lockButton(btn)) return;
-      let dataToSave = []; const dateStr = attLoaded.date;
+      let dataToSave = []; const dateStr = attLoaded.date, savedCls = attLoaded.cls;
       currentStudents.forEach((student, sIndex) => {
         let selected = document.querySelector(`input[name="att_${sIndex}"]:checked`);
         let status = selected ? selected.value : 'มาเรียน';
@@ -6393,7 +6901,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       });
       MySwal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       callAPI('saveAttendance', { dateStr, className: attLoaded.cls, dataArray: dataToSave, password: currentTeacherAuth }).then(res => {
-        if (res.success) { MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกสำเร็จ!', text: `ห้อง ${currentClass}`, showConfirmButton: false, timer: 3000, timerProgressBar: true }); }
+        if (res.success) { MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกสำเร็จ!', text: `ห้อง ${currentClass}`, showConfirmButton: false, timer: 3000, timerProgressBar: true }); ltAfterAttendance(savedCls, dateStr); }
         else { MySwal.fire('ผิดพลาด', res.message, 'error'); }
       }).catch(() => MySwal.fire('ผิดพลาด', 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error'))
         .finally(() => unlockButton(btn));
@@ -6837,7 +7345,10 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       pw:     ['#334155', '#475569', '#a5b4fc'],
       rep:    ['#7f1d1d', '#b91c1c', '#f59e0b'],
       slip:   ['#7c2d12', '#c2410c', '#fbbf24'],
-      abs:    ['#075985', '#0284c7', '#7dd3fc']
+      abs:    ['#075985', '#0284c7', '#7dd3fc'],
+      letter: ['#075985', '#0d9488', '#5eead4'],
+      app:    ['#9d174d', '#c026d3', '#c4b5fd'],
+      draft:  ['#065f46', '#059669', '#6ee7b7']
     };
     function edHero(icon, title, sub) {
       return `<div class="pw-hero pk-hero"><span class="pw-orb pw-orb1" aria-hidden="true"></span><span class="pw-orb pw-orb2" aria-hidden="true"></span>
@@ -7126,7 +7637,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = XLSX_CDN; s.onload = () => window.XLSX ? ok(window.XLSX) : bad(new Error('x')); s.onerror = () => bad(new Error('โหลดตัวสร้างไฟล์ Excel ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต')); document.head.appendChild(s); });
     }
     const BACKUP_TABLES = [['students', 'นักเรียน'], ['attendance', 'เช็คชื่อ'], ['inspections', 'ตรวจแต่งกาย'], ['conduct', 'บันทึกพฤติกรรม'], ['conduct_rules', 'เกณฑ์คะแนน'],
-      ['monitor_comments', 'หมายเหตุหัวหน้าห้อง'], ['inspection_rules', 'รายการตรวจ'], ['locked_rules', 'รายการที่ล็อก'], ['settings', 'ค่าตั้งระบบ'], ['audit_log', 'ประวัติการแก้ไข'], ['slips', 'ใบตักเตือน-ทัณฑ์บน', true]];
+      ['monitor_comments', 'หมายเหตุหัวหน้าห้อง'], ['inspection_rules', 'รายการตรวจ'], ['locked_rules', 'รายการที่ล็อก'], ['settings', 'ค่าตั้งระบบ'], ['audit_log', 'ประวัติการแก้ไข'], ['slips', 'ใบตักเตือน-ทัณฑ์บน', true], ['att_letters', 'หนังสือแจ้งผู้ปกครอง', true]];
     async function exportBackup(btn) {
       if (!lockButton(btn)) return;
       const prog = (t) => { const el = document.getElementById('bk-prog'); if (el) el.textContent = t; };

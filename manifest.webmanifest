@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "ระบบฝ่ายปกครอง ม.ปลาย · โรงเรียนธนาคารออมสิน",
+  "short_name": "ฝ่ายปกครอง",
+  "description": "ตรวจเครื่องแต่งกาย เช็คชื่อ คะแนนพฤติกรรม และรายงานของฝ่ายปกครอง ม.ปลาย",
+  "lang": "th",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf5f2",
+  "theme_color": "#fffcf9",
+  "icons": [
+    { "src": "https://i.postimg.cc/gkSkRmVf/0349A1D2-CE9F-4F6A-AA7A-79D86926DA4B.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://i.postimg.cc/gkSkRmVf/0349A1D2-CE9F-4F6A-AA7A-79D86926DA4B.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
