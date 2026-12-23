@@ -514,6 +514,14 @@ select.ed-in{padding-right:32px;appearance:none;-webkit-appearance:none}
 .dr-sum{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
 .dr-sum span{padding:6px 12px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:14px;font-weight:600}
 .dr-sum b{font-size:16px}
+.cd-fbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 8px 8px 12px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;font-weight:700}
+.cd-fbar-t{min-width:0;overflow-wrap:anywhere}
+.cd-fbar-x{flex:none;border:1px solid #fdba74;background:#fff;color:#c2410c;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.cd-fbar-x:hover{background:#ffedd5}
+.cd-rec.cd-rec-new{box-shadow:0 0 0 2px #10b981,0 10px 24px -14px rgba(16,185,129,.8);background:#f0fdf4;animation:cdNew 1.6s ease-out 2}
+@keyframes cdNew{0%{box-shadow:0 0 0 2px #10b981,0 0 0 0 rgba(16,185,129,.45)}100%{box-shadow:0 0 0 2px #10b981,0 0 0 12px rgba(16,185,129,0)}}
+.cd-new{flex:none;font-size:11px;font-weight:800;color:#047857;background:#d1fae5;border:1px solid #a7f3d0;border-radius:999px;padding:1px 8px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.cd-rec.cd-rec-new{animation:none}}
 .pwa-hdr{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 11px;border-radius:999px;border:1px solid rgba(219,39,119,.28);background:linear-gradient(135deg,#fff 0%,#fdf2f8 100%);color:#be185d;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -14px rgba(190,24,93,.8);transition:transform .15s,box-shadow .15s}
 .pwa-hdr:hover{box-shadow:0 10px 22px -12px rgba(190,24,93,.75)}.pwa-hdr:active{transform:translateY(-50%) scale(.96)}
 .pwa-hdr .pwa-i{width:22px;height:22px;display:inline-flex}.pwa-hdr svg{width:22px;height:22px}
@@ -7076,7 +7084,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     }
 
     // ==================== ภาพรวมพฤติกรรม: แก้ไข / ลบ / ประวัติ ====================
-    let cdState = { q: '', cls: '', name: '', token: 0, timer: null, recent: [], recordCount: 0 };
+    let cdState = { q: '', cls: '', name: '', token: 0, timer: null, recent: [], recordCount: 0, focus: null };
     let cdOnChange = null;   // ถ้าเปิดหน้าต่างแก้ไขจากหน้าอื่น (เช่น ศูนย์งานค้าง) ให้เรียกอันนี้แทนการโหลดหน้าภาพรวมพฤติกรรม
 
     // หน้าต่างดู/แก้คะแนนพฤติกรรมของนักเรียน 1 คน (เปิดได้จากทุกหน้า) — onDone: เรียกเมื่อมีการแก้/ลบ
@@ -7120,7 +7128,12 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     function proceedToConductFor(name, cls) { conductPasswordVerified = true; showConductForm(name, cls); }
     const cdById = new Map();   // id -> record ที่แสดงอยู่ (ใช้เปิดหน้าต่างแก้ไข)
 
-    function loadConductOverview() {
+    // opts.keep  = คงตัวกรองเดิม (หลังแก้ไข/ลบ)   opts.focus = {name, cls, date, time, rule} หลังบันทึกใหม่: แสดงรายการของคนนั้น + ไฮไลต์
+    // ไม่ส่งอะไรมา (เข้าจากหน้าแรก/ปุ่มกลับ) = ล้างตัวกรอง เพื่อไม่ให้ตัวกรองค้างจนรายการใหม่ "หาย"
+    function loadConductOverview(opts) {
+      opts = (opts && typeof opts === 'object' && !(opts instanceof Event)) ? opts : {};
+      if (opts.focus) { cdState.q = ''; cdState.cls = opts.focus.cls || ''; cdState.name = opts.focus.name || ''; cdState.focus = opts.focus; }
+      else if (!opts.keep) { cdState.q = ''; cdState.cls = ''; cdState.name = ''; cdState.focus = null; }
       showView('view-conduct-overview');
       const container = document.getElementById('conduct-overview-container');
       container.innerHTML = `<div class="glass-card rounded-3xl overflow-hidden mb-5 shadow-lg">
@@ -7270,10 +7283,30 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       const list = document.getElementById('cd-list'); if (!list) return;
       cdById.clear();
       const chip = document.getElementById('cd-filter-chip');
-      if (chip) chip.innerHTML = cdState.name ? `<div class="cd-fchip">👤 ${escHtml(cdState.name)} · ${escHtml(cdState.cls)} <button type="button" data-clear-filter aria-label="ล้างตัวกรอง">✕</button></div>` : '';
+      if (chip) {
+        const parts = [];
+        if (cdState.name) parts.push(`👤 ${escHtml(cdState.name)}`);
+        if (cdState.cls) parts.push(`🏫 ห้อง ${escHtml(cdState.cls)}`);
+        if (cdState.q) parts.push(`🔍 “${escHtml(cdState.q)}”`);
+        chip.innerHTML = parts.length ? `<div class="cd-fbar" role="status"><span class="cd-fbar-t">กำลังกรอง: ${parts.join(' · ')}</span><button type="button" class="cd-fbar-x" data-clear-filter>✕ ดูทั้งหมด</button></div>` : '';
+      }
       list.innerHTML = records.length ? records.map(cdRecordRow).join('')
         : `<div class="cd-empty"><div class="text-4xl mb-2">${isRecent ? '🌤️' : '🔎'}</div>${isRecent ? 'ยังไม่มีบันทึกพฤติกรรมในปีการศึกษานี้' : 'ไม่พบรายการที่ตรงกับการค้นหา'}</div>`;
       document.getElementById('cd-count').textContent = isRecent ? `ทั้งหมด ${cdState.recordCount} รายการ` : `พบ ${total} รายการ`;
+      const f = cdState.focus;
+      if (f && !isRecent) {
+        cdState.focus = null;
+        const hit = records.find(r => r.name === f.name && r.className === f.cls && r.date === f.date && String(r.time || '') === String(f.time || '') && r.rule === f.rule);
+        const el = hit && list.querySelector(`.cd-rec[data-id="${hit.id}"]`);
+        if (el) {
+          el.classList.add('cd-rec-new');
+          const mt = el.querySelector('.cd-meta'); if (mt) mt.insertAdjacentHTML('afterbegin', '<span class="cd-new">✓ เพิ่งบันทึก</span>');
+          // เลื่อนไปหา (หน้าต่างดาวน์โหลดที่เพิ่งปิดอาจดึงจอกลับ จึงเช็คซ้ำอีกรอบ)
+          const seen = () => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; };
+          setTimeout(() => { try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 150);
+          setTimeout(() => { try { if (el.isConnected && !seen()) el.scrollIntoView({ block: 'center' }); } catch (e) {} }, 1100);
+        }
+      }
       document.getElementById('cd-foot').textContent = isRecent ? (cdState.recordCount > records.length ? `แสดง ${records.length} รายการล่าสุด · ค้นหาหรือเลือกห้องเพื่อดูรายการอื่น` : '')
         : (total > records.length ? `แสดง ${records.length} จาก ${total} รายการ · พิมพ์คำค้นให้แคบลงเพื่อดูส่วนที่เหลือ` : '');
     }
@@ -7552,7 +7585,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       }).then(r => {
         if (r && r.isConfirmed && r.value) {
           MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกการแก้ไขแล้ว', showConfirmButton: false, timer: 2000, timerProgressBar: true });
-          if (cdOnChange) cdOnChange(); else loadConductOverview();
+          if (cdOnChange) cdOnChange(); else loadConductOverview({ keep: true });
         }
       });
     }
@@ -7579,7 +7612,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       });
       if (r && r.isConfirmed && r.value) {
         MySwal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'ลบรายการเรียบร้อยแล้ว', showConfirmButton: false, timer: 2000, timerProgressBar: true });
-        if (cdOnChange) cdOnChange(); else loadConductOverview();
+        if (cdOnChange) cdOnChange(); else loadConductOverview({ keep: true });
       }
     }
 
@@ -7819,7 +7852,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       loadConductRules(true);
     }
     function rlGoBack() {
-      if (rlFrom === 'view-conduct-overview') loadConductOverview();
+      if (rlFrom === 'view-conduct-overview') loadConductOverview({ keep: true });
       else if (rlFrom === 'view-admin-settings') openAdminSettings();
       else goHome(true);
     }
@@ -8070,7 +8103,8 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         const tryDoc = () => loadDocx().then(B => presentDocx(B.buildConductLetter(rec), fileName, 'บันทึกข้อมูลเรียบร้อยแล้ว<br>'))
           .catch(err => MySwal.fire({ icon: 'warning', title: 'บันทึกข้อมูลแล้ว แต่สร้างไฟล์ Word ไม่สำเร็จ', text: docxErrText(err), showCancelButton: true, confirmButtonText: 'ลองสร้างไฟล์อีกครั้ง', cancelButtonText: 'ปิด' })
             .then(r => r.isConfirmed ? tryDoc() : null));
-        return tryDoc().then(() => loadConductOverview());
+        const focus = { name: payload.name, cls: payload.className, date: dStr, time: tStr, rule: ruleDesc };
+        return tryDoc().then(() => loadConductOverview({ focus }));
       }).catch(err => MySwal.fire('ผิดพลาด', docxErrText(err), 'error'))
         .finally(() => unlockButton(btn));
     }
