@@ -514,6 +514,24 @@ select.ed-in{padding-right:32px;appearance:none;-webkit-appearance:none}
 .dr-sum{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
 .dr-sum span{padding:6px 12px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:14px;font-weight:600}
 .dr-sum b{font-size:16px}
+.cf-when-th{grid-column:1/-1;font-size:13px;font-weight:800;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:7px 10px;line-height:1.5}
+.cf-when-th b{color:#0f172a}
+.cf-when-th.bad{background:#fff1f2;border-color:#fda4af;color:#9f1239}.cf-when-th.bad b{color:#be123c}
+.cf-when-th .w{display:block;font-size:12.5px;font-weight:800;margin-top:2px}
+.ed-when-th{font-size:12.5px;font-weight:800;color:#64748b;margin-top:-2px}.ed-when-th.bad{color:#be123c}
+.cd-mis{margin:0 0 12px;border:1px solid #fda4af;background:#fff1f2;border-radius:16px;padding:10px 12px;color:#881337}
+.cd-mis-h{font-size:14px;font-weight:900;margin-bottom:2px}
+.cd-mis-s{font-size:12.5px;font-weight:700;color:#9f1239;margin-bottom:8px;line-height:1.5}
+.cd-mis-r{background:#fff;border:1px solid #fecdd3;border-radius:12px;padding:8px 10px;margin-top:6px}
+.cd-mis-n{font-size:13.5px;font-weight:900;color:#1f2937}.cd-mis-n small{font-weight:800;color:#9f1239;margin-left:4px}
+.cd-mis-d{font-size:12.5px;font-weight:700;color:#475569;margin-top:2px;line-height:1.5}.cd-mis-d b{color:#be123c}
+.cd-mis-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.cd-mis-a button{border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;border:1px solid #e2e8f0;background:#fff;color:#334155}
+.cd-mis-a .fix{background:linear-gradient(135deg,#059669,#10b981);border-color:#059669;color:#fff}
+.cd-mis-a .skip{color:#94a3b8}
+.cd-sel2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.cd-sel2 .cd-select{width:100%;min-width:0}
+@media (min-width:640px){.cd-sel2{display:flex}.cd-sel2 .cd-select{width:auto}}
+.cd-ay{flex:none;font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .cd-fbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 8px 8px 12px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;font-weight:700}
 .cd-fbar-t{min-width:0;overflow-wrap:anywhere}
 .cd-fbar-x{flex:none;border:1px solid #fdba74;background:#fff;color:#c2410c;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
@@ -2812,6 +2830,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
           <div class="cf-when">
             <label class="cf-f"><span>📅 วันที่กระทำผิด</span><input type="date" id="conduct-date" class="cf-in"></label>
             <label class="cf-f"><span>🕒 เวลา</span><input type="time" id="conduct-time" class="cf-in"></label>
+            <div id="cf-when-th" class="cf-when-th" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -7084,27 +7103,28 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     }
 
     // ==================== ภาพรวมพฤติกรรม: แก้ไข / ลบ / ประวัติ ====================
-    let cdState = { q: '', cls: '', name: '', token: 0, timer: null, recent: [], recordCount: 0, focus: null };
+    let cdState = { q: '', cls: '', name: '', ay: 'all', token: 0, timer: null, recent: [], recordCount: 0, focus: null };
     let cdOnChange = null;   // ถ้าเปิดหน้าต่างแก้ไขจากหน้าอื่น (เช่น ศูนย์งานค้าง) ให้เรียกอันนี้แทนการโหลดหน้าภาพรวมพฤติกรรม
 
     // หน้าต่างดู/แก้คะแนนพฤติกรรมของนักเรียน 1 คน (เปิดได้จากทุกหน้า) — onDone: เรียกเมื่อมีการแก้/ลบ
     async function showStudentConduct(name, cls, onDone, flash) {
       Swal.fire({ title: 'กำลังโหลด...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       let res;
-      try { res = await callAPI('getConductRecords', { password: currentDisciplineAuth, name, className: cls, limit: 200 }); } catch (e) { res = null; }
+      try { res = await callAPI('getConductRecords', { password: currentDisciplineAuth, name, className: cls, limit: 200, semester: '' }); } catch (e) { res = null; }   // ทุกปีการศึกษา
       if (!res || !res.success) { MySwal.fire('ผิดพลาด', (res && res.message) || 'โหลดข้อมูลไม่สำเร็จ', 'error'); return; }
       const recs = res.records || [], esc = escHtml;
-      const ded = recs.reduce((s, r) => s + (+r.points || 0), 0), score = Math.max(0, 100 - ded);
+      const cur = recs.filter(r => ayOfDate(r.date) === +currentAY), older = recs.length - cur.length;   // คะแนนนับเฉพาะปีนี้
+      const ded = cur.reduce((s, r) => s + (+r.points || 0), 0), score = Math.max(0, 100 - ded);
       const tone = score >= 80 ? '#10b981' : score >= 60 ? '#f59e0b' : '#e11d48';
       const list = recs.length ? recs.map(r => `<div class="sc-rec"><div class="min-w-0 flex-1"><div class="sc-rule">${esc(r.rule)}</div><div class="sc-meta">📅 ${thDateShort(r.date)}${r.time ? ' · ' + esc(r.time) + ' น.' : ''}${r.edits ? ` · <span class="text-indigo-500">✎ แก้แล้ว ${r.edits}</span>` : ''}</div></div>
-          <span class="sc-pts">−${+r.points || 0}</span>
+          ${ayOfDate(r.date) !== +currentAY ? `<span class="cd-ay">ปี ${ayOfDate(r.date)}</span>` : ''}<span class="sc-pts">−${+r.points || 0}</span>
           <button type="button" class="cd-btn cd-btn-edit" data-sc-edit="${r.id}" aria-label="แก้ไข">✏️</button><button type="button" class="cd-btn cd-btn-del" data-sc-del="${r.id}" aria-label="ลบ">🗑️</button></div>`).join('')
-        : '<div class="cd-empty">ยังไม่มีบันทึกพฤติกรรมในปีการศึกษานี้</div>';
+        : '<div class="cd-empty">ยังไม่มีบันทึกพฤติกรรม</div>';
       let pick = null;
       await edFire('edit', {
         html: `<div class="pw-hero pk-hero"><span class="pw-orb pw-orb1" aria-hidden="true"></span><span class="pw-orb pw-orb2" aria-hidden="true"></span>
             <div class="sc-score" style="--t:${tone}"><span>${score}</span><small>คะแนน</small></div>
-            <div class="pw-title pk-title" style="font-size:20px">${esc(name)}</div><div class="pw-sub">${esc(cls)} · ถูกตัด ${ded} คะแนน · ${recs.length} ครั้ง</div></div>
+            <div class="pw-title pk-title" style="font-size:20px">${esc(name)}</div><div class="pw-sub">${esc(cls)} · ปี ${currentAY} ถูกตัด ${ded} คะแนน · ${cur.length} ครั้ง${older ? ` · ปีก่อน ${older} ครั้ง` : ''}</div></div>
           <div class="ed-body">${flash ? `<div class="sc-flash" role="status"><span class="sc-flash-ico" aria-hidden="true">✓</span>${esc(flash)}</div>` : ''}<div class="space-y-2">${list}</div>
             <button type="button" class="sc-add" data-sc-add="1">＋ บันทึกพฤติกรรมเพิ่ม</button></div>`,
         showConfirmButton: false, cancelButtonText: 'ปิด',
@@ -7132,8 +7152,8 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     // ไม่ส่งอะไรมา (เข้าจากหน้าแรก/ปุ่มกลับ) = ล้างตัวกรอง เพื่อไม่ให้ตัวกรองค้างจนรายการใหม่ "หาย"
     function loadConductOverview(opts) {
       opts = (opts && typeof opts === 'object' && !(opts instanceof Event)) ? opts : {};
-      if (opts.focus) { cdState.q = ''; cdState.cls = opts.focus.cls || ''; cdState.name = opts.focus.name || ''; cdState.focus = opts.focus; }
-      else if (!opts.keep) { cdState.q = ''; cdState.cls = ''; cdState.name = ''; cdState.focus = null; }
+      if (opts.focus) { cdState.q = ''; cdState.cls = opts.focus.cls || ''; cdState.name = opts.focus.name || ''; cdState.ay = 'all'; cdState.focus = opts.focus; }
+      else if (!opts.keep) { cdState.q = ''; cdState.cls = ''; cdState.name = ''; cdState.ay = 'all'; cdState.focus = null; }
       showView('view-conduct-overview');
       const container = document.getElementById('conduct-overview-container');
       container.innerHTML = `<div class="glass-card rounded-3xl overflow-hidden mb-5 shadow-lg">
@@ -7161,12 +7181,13 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       const when = thDateShort(r.date) + (r.time ? ' · ' + esc(r.time) + ' น.' : '');
       const desc = r.description ? `<div class="cd-desc">${esc(r.description)}</div>` : '';
       const edited = r.edits > 0 ? `<button type="button" class="cd-edited" data-hist="${r.id}" title="ดูประวัติการแก้ไข">✎ แก้ไขแล้ว ${r.edits} ครั้ง</button>` : '';
+      const ay = ayOfDate(r.date), ayTag = ay && ay !== +currentAY ? `<span class="cd-ay" title="ไม่นับรวมในคะแนนปีการศึกษา ${currentAY}">ปีการศึกษา ${ay}</span>` : '';
       return `<div class="cd-rec" data-id="${r.id}">
         <div class="cd-av" aria-hidden="true">${esc(nameInitial(r.name))}</div>
         <div class="cd-main">
           <div class="cd-name"><span class="truncate">${esc(r.name)}</span><span class="cd-cls">${esc(r.className)}</span></div>
           <div class="cd-rule">${esc(r.rule)}</div>
-          <div class="cd-meta"><span>📅 ${when}</span>${edited}</div>
+          <div class="cd-meta"><span>📅 ${when}</span>${ayTag}${edited}</div>
           ${desc}
         </div>
         <div class="cd-side">
@@ -7216,6 +7237,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       </div>`;
 
       const classOpts = ['<option value="">ทุกห้อง</option>'].concat(ALL_CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`)).join('');
+      const ayOpts = ['<option value="all">ทุกปีการศึกษา</option>'].concat([0, 1, 2, 3, 4].map(k => +currentAY - k).map(y => `<option value="${y}">ปีการศึกษา ${y}${y === +currentAY ? ' (ปีนี้)' : ''}</option>`)).join('');
       const records = `<div class="glass-card rounded-3xl p-4 md:p-6 mb-5 shadow-md" id="cd-records-card">
         <div class="flex items-center justify-between gap-3 mb-3">
           <h3 class="font-black text-lg text-gray-800 flex items-center gap-2 whitespace-nowrap"><span class="cd-hico" aria-hidden="true">📝</span>รายการบันทึก</h3>
@@ -7223,8 +7245,9 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         </div>
         <div class="flex flex-col sm:flex-row gap-2 mb-3 no-print">
           <label class="cd-search flex-1"><span aria-hidden="true">🔍</span><input id="cd-q" type="search" placeholder="ค้นหาชื่อ / ข้อที่ทำผิด / รายละเอียด" autocomplete="off" class="flex-1 min-w-0 bg-transparent outline-none font-semibold text-sm text-gray-700"></label>
-          <select id="cd-cls" class="cd-select" aria-label="กรองตามห้อง">${classOpts}</select>
+          <div class="cd-sel2"><select id="cd-cls" class="cd-select" aria-label="กรองตามห้อง">${classOpts}</select><select id="cd-ay" class="cd-select" aria-label="กรองตามปีการศึกษา">${ayOpts}</select></div>
         </div>
+        <div id="cd-misdated"></div>
         <div id="cd-filter-chip"></div>
         <div id="cd-list" class="space-y-2.5"></div>
         <div id="cd-foot" class="text-center text-xs font-bold text-gray-400 mt-3"></div>
@@ -7255,8 +7278,9 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
 
       container.innerHTML = hero + records + classHtml;
       cdBindRecords(container);
-      const q = document.getElementById('cd-q'), sel = document.getElementById('cd-cls');
-      q.value = cdState.q; sel.value = cdState.cls;
+      const q = document.getElementById('cd-q'), sel = document.getElementById('cd-cls'), ays = document.getElementById('cd-ay');
+      q.value = cdState.q; sel.value = cdState.cls; ays.value = String(cdState.ay);
+      ays.addEventListener('change', () => { cdState.ay = ays.value; cdLoadRecords(); });
       q.addEventListener('input', () => { cdState.q = q.value.trim(); clearTimeout(cdState.timer); cdState.timer = setTimeout(cdLoadRecords, 350); });
       sel.addEventListener('change', () => { cdState.cls = sel.value; cdState.name = ''; cdLoadRecords(); });
       container.querySelectorAll('.cd-st').forEach(b => b.addEventListener('click', () => {
@@ -7265,6 +7289,58 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         const card = document.getElementById('cd-records-card'); if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }));
       cdLoadRecords();
+      cdCheckMisdated();
+    }
+
+    // รายการที่ "บันทึกในปีนี้" แต่วันที่เกิดเหตุไปตกปีการศึกษาก่อน (มักเกิดจากเลือกปีผิดในช่องวันที่) — ไม่แสดง/ไม่นับในปีนี้ จึงแจ้งให้แก้
+    const CD_MIS_SKIP = 'oomsin_cd_mis_skip';
+    function cdMisSkipped() { try { return JSON.parse(localStorage.getItem(CD_MIS_SKIP) || '[]'); } catch (e) { return []; } }
+    function cdCheckMisdated() {
+      const box = document.getElementById('cd-misdated'); if (!box) return;
+      const ay = +currentAY, ayStart = new Date(ay - 543, 4, 1).getTime();
+      const live = freshCall('cdmis');
+      callAPI('getConductRecords', { password: currentDisciplineAuth, academicYear: ay - 1, limit: 500 }).then(res => {
+        if (!live() || !res || !res.success) return;
+        const skip = cdMisSkipped();
+        const rows = (res.records || []).filter(r => +r.timestamp >= ayStart && !skip.includes(String(r.id)));
+        cdState.mis = rows;
+        if (!rows.length) { box.innerHTML = ''; return; }
+        const today = localDateStr(new Date());
+        box.innerHTML = `<div class="cd-mis" role="alert"><div class="cd-mis-h">⚠️ มี ${rows.length} รายการที่วันที่อาจเลือกปีผิด</div>
+          <div class="cd-mis-s">บันทึกในปีการศึกษา ${ay} แต่วันที่เกิดเหตุเป็นปีก่อน จึงไม่ถูกนับคะแนนปีนี้ (ในรายการติดป้าย "ปีการศึกษา ${ay - 1}")</div>
+          ${rows.map(r => {
+            const nd = (+r.date.slice(0, 4) + 1) + r.date.slice(4), canFix = nd <= today && ayOfDate(nd) === ay;
+            return `<div class="cd-mis-r"><div class="cd-mis-n">${escHtml(r.name)}<small>${escHtml(r.className)}</small></div>
+              <div class="cd-mis-d">${escHtml(r.rule)} · −${+r.points || 0}<br>วันที่เกิดเหตุ <b>${thDateShort(r.date)}</b>${r.time ? ' ' + escHtml(r.time) + ' น.' : ''} · บันทึกเมื่อ ${thDateShort(localDateStr(new Date(+r.timestamp)))}</div>
+              <div class="cd-mis-a">${canFix ? `<button type="button" class="fix" data-mis-fix="${r.id}">✓ แก้เป็น ${thDateShort(nd)}</button>` : ''}<button type="button" data-mis-edit="${r.id}">✏️ แก้เอง</button><button type="button" class="skip" data-mis-skip="${r.id}">ถูกแล้ว ซ่อน</button></div></div>`;
+          }).join('')}</div>`;
+        box.querySelectorAll('[data-mis-fix]').forEach(b => b.addEventListener('click', () => cdMisFix(b.dataset.misFix, b)));
+        box.querySelectorAll('[data-mis-edit]').forEach(b => b.addEventListener('click', () => { const r = (cdState.mis || []).find(x => String(x.id) === b.dataset.misEdit); if (r) openConductEdit(r); }));
+        box.querySelectorAll('[data-mis-skip]').forEach(b => b.addEventListener('click', () => {
+          const s = cdMisSkipped(); s.push(b.dataset.misSkip); try { localStorage.setItem(CD_MIS_SKIP, JSON.stringify(s.slice(-200))); } catch (e) {}
+          cdCheckMisdated();
+        }));
+      }).catch(() => {});
+    }
+    async function cdMisFix(id, btn) {
+      const r = (cdState.mis || []).find(x => String(x.id) === String(id)); if (!r || !lockButton(btn)) return;
+      const nd = (+r.date.slice(0, 4) + 1) + r.date.slice(4);
+      let res = null;
+      try {
+        res = await callAPI('updateConductRecord', { password: currentDisciplineAuth, id: r.id, className: r.className, name: r.name, rule: r.rule, points: String(r.points),
+          date: nd, time: r.time || '', description: r.description || '', reason: `แก้ปีที่เลือกผิด ${thDateShort(r.date)} → ${thDateShort(nd)}` });
+      } catch (e) { res = null; }
+      unlockButton(btn);
+      if (!res || !res.success) { MySwal.fire('แก้ไม่สำเร็จ', (res && res.message) || 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่', 'error'); return; }
+      // หนังสือที่พิมพ์ไปแล้วยังเป็นปีเดิม → ออกฉบับใหม่ให้เลย
+      const pts = +r.points || 0, rec = { name: r.name, className: r.className, rule: r.rule, description: r.description || '', dateStr: nd, isProbation: pts >= 40,
+        academicYear: ayOfDate(nd), semester: (+nd.slice(5, 7) >= 5 && +nd.slice(5, 7) <= 10) ? 1 : 2 };
+      try {
+        const B = await loadDocx();
+        await presentDocx(B.buildConductLetter(rec), (rec.isProbation ? 'หนังสือทำทัณฑ์บน_' : 'หนังสือว่ากล่าวตักเตือน_') + rec.name,
+          `แก้วันที่เป็น <b>${thDateShort(nd)}</b> แล้ว<br>หนังสือฉบับเดิมยังเป็นปีเก่า — ใช้ฉบับใหม่นี้แทน<br>`);
+      } catch (e) { MySwal.fire({ icon: 'success', title: 'แก้วันที่แล้ว', text: 'สร้างไฟล์ Word ไม่สำเร็จ: ' + docxErrText(e) }); }
+      loadConductOverview({ focus: { name: r.name, cls: r.className, date: nd, time: r.time || '', rule: r.rule } });
     }
 
     function cdBindRecords(root) {
@@ -7275,7 +7351,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         if (t.dataset.edit) { const r = cdById.get(t.dataset.edit); if (r) openConductEdit(r); }
         else if (t.dataset.del) { const r = cdById.get(t.dataset.del); if (r) deleteConductRecordConfirm(r); }
         else if (t.dataset.hist) showConductHistory(+t.dataset.hist);
-        else if (t.dataset.clearFilter !== undefined) { cdState.name = ''; cdState.cls = ''; cdState.q = ''; const q = document.getElementById('cd-q'), s = document.getElementById('cd-cls'); if (q) q.value = ''; if (s) s.value = ''; cdLoadRecords(); }
+        else if (t.dataset.clearFilter !== undefined) { cdState.name = ''; cdState.cls = ''; cdState.q = ''; cdState.ay = 'all'; const q = document.getElementById('cd-q'), s = document.getElementById('cd-cls'), a = document.getElementById('cd-ay'); if (q) q.value = ''; if (s) s.value = ''; if (a) a.value = 'all'; cdLoadRecords(); }
       });
     }
 
@@ -7288,11 +7364,12 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         if (cdState.name) parts.push(`👤 ${escHtml(cdState.name)}`);
         if (cdState.cls) parts.push(`🏫 ห้อง ${escHtml(cdState.cls)}`);
         if (cdState.q) parts.push(`🔍 “${escHtml(cdState.q)}”`);
+        if (cdState.ay !== 'all') parts.push(`📅 ปีการศึกษา ${escHtml(cdState.ay)}`);
         chip.innerHTML = parts.length ? `<div class="cd-fbar" role="status"><span class="cd-fbar-t">กำลังกรอง: ${parts.join(' · ')}</span><button type="button" class="cd-fbar-x" data-clear-filter>✕ ดูทั้งหมด</button></div>` : '';
       }
       list.innerHTML = records.length ? records.map(cdRecordRow).join('')
-        : `<div class="cd-empty"><div class="text-4xl mb-2">${isRecent ? '🌤️' : '🔎'}</div>${isRecent ? 'ยังไม่มีบันทึกพฤติกรรมในปีการศึกษานี้' : 'ไม่พบรายการที่ตรงกับการค้นหา'}</div>`;
-      document.getElementById('cd-count').textContent = isRecent ? `ทั้งหมด ${cdState.recordCount} รายการ` : `พบ ${total} รายการ`;
+        : `<div class="cd-empty"><div class="text-4xl mb-2">${isRecent ? '🌤️' : '🔎'}</div>${isRecent ? 'ยังไม่มีบันทึกพฤติกรรม' : 'ไม่พบรายการที่ตรงกับการค้นหา'}</div>`;
+      document.getElementById('cd-count').textContent = isRecent ? `ทั้งหมด ${total} รายการ · ทุกปี` : `พบ ${total} รายการ`;
       const f = cdState.focus;
       if (f && !isRecent) {
         cdState.focus = null;
@@ -7311,15 +7388,18 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
         : (total > records.length ? `แสดง ${records.length} จาก ${total} รายการ · พิมพ์คำค้นให้แคบลงเพื่อดูส่วนที่เหลือ` : '');
     }
 
+    // รายการบันทึก: แสดงทุกปีการศึกษาเป็นค่าเริ่มต้น (semester ว่าง = ไม่จำกัดปี) · เลือกปีเฉพาะได้ · คะแนนยังนับเฉพาะปีนี้
+    function cdAyParams() { return cdState.ay === 'all' ? { semester: '' } : { academicYear: +cdState.ay }; }
     function cdLoadRecords() {
       const myToken = ++cdState.token;
-      if (!cdState.q && !cdState.cls && !cdState.name) { cdPaintList(cdState.recent, cdState.recent.length, true); return; }
+      const isDefault = !cdState.q && !cdState.cls && !cdState.name && cdState.ay === 'all';
       const list = document.getElementById('cd-list');
       if (list) list.innerHTML = '<div class="skeleton h-16 rounded-2xl"></div><div class="skeleton h-16 rounded-2xl"></div>';
-      callAPI('getConductRecords', { password: currentDisciplineAuth, q: cdState.q, className: cdState.cls, name: cdState.name, limit: 200 }).then(res => {
+      callAPI('getConductRecords', Object.assign({ password: currentDisciplineAuth, q: cdState.q, className: cdState.cls, name: cdState.name, limit: 200 }, cdAyParams())).then(res => {
         if (myToken !== cdState.token) return;
         if (!res || !res.success) { if (list) list.innerHTML = `<div class="cd-empty text-rose-500">${escHtml((res && res.message) || 'โหลดไม่สำเร็จ')}</div>`; return; }
-        cdPaintList(res.records || [], res.total || 0, false);
+        if (isDefault) cdState.recordCount = res.total || 0;
+        cdPaintList(res.records || [], res.total || 0, isDefault);
       }).catch(() => { if (myToken === cdState.token && list) list.innerHTML = '<div class="cd-empty text-rose-500">❌ โหลดไม่สำเร็จ กรุณาลองใหม่</div>'; });
     }
 
@@ -7528,7 +7608,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
             <div class="ed-step"><button type="button" class="ed-sb" data-d="-5" aria-label="ลด 5">−</button><input id="ed-pts" type="number" inputmode="numeric" min="0" max="100" step="1" value="${+rec.points || 0}" class="ed-pts"><span class="ed-unit">คะแนน</span><button type="button" class="ed-sb" data-d="5" aria-label="เพิ่ม 5">+</button></div>
           </div>
           <div class="ed-row2">
-            <label class="ed-f"><span class="ed-l">วันที่เกิดเหตุ</span><input id="ed-date" type="date" max="${today}" value="${esc(rec.date)}" class="ed-in"></label>
+            <label class="ed-f"><span class="ed-l">วันที่เกิดเหตุ</span><input id="ed-date" type="date" max="${today}" value="${esc(rec.date)}" class="ed-in"><span id="ed-when-th" class="ed-when-th"></span></label>
             <label class="ed-f" style="flex:0 0 42%"><span class="ed-l">เวลา</span><input id="ed-time" type="time" value="${esc(rec.time || '')}" class="ed-in"></label>
           </div>
           <label class="ed-f"><span class="ed-l">รายละเอียด</span><textarea id="ed-desc" rows="2" maxlength="2000" class="ed-in ed-ta" placeholder="(ไม่บังคับ)">${esc(rec.description || '')}</textarea></label>
@@ -7560,6 +7640,8 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
           const root = el || document, g = (id) => root.querySelector('#' + id);
           const paint = () => {
             const v = read(), ch = diffOf(v), box = g('ed-diff');
+            const wt = g('ed-when-th');
+            if (wt) { const ay = ayOfDate(v.date), bad = v.date && ay !== +currentAY; wt.className = 'ed-when-th' + (bad ? ' bad' : ''); wt.innerHTML = v.date ? `พ.ศ. ${+v.date.slice(0, 4) + 543}${bad ? ` · ⚠️ ปีการศึกษา ${ay}` : ''}` : ''; }
             if (!ch.length) { box.textContent = 'ยังไม่ได้เปลี่ยนอะไร'; box.dataset.ready = '0'; return; }
             box.dataset.ready = '1';
             box.innerHTML = 'จะเปลี่ยน: ' + ch.map(k => k === 'points' ? `คะแนน <s>${esc(rec.points)}</s> → <b>${esc(v.points)}</b>` : k === 'date' ? `วันที่ <s>${thDateShort(rec.date)}</s> → <b>${thDateShort(v.date)}</b>` : CD_FIELD_LABEL[k]).join(', ');
@@ -8008,6 +8090,37 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
     }
 
     let cfFilter = '', cfNow = null;
+    // ---------- กันเลือก "ปี" ผิด (เช่น iPhone เลื่อนวงล้อปีพลาด → 2568) ----------
+    // ปีการศึกษาของวันที่ (ตรงกับฐานข้อมูล: เริ่ม 1 พ.ค.)
+    function ayOfDate(iso) { const y = +String(iso || '').slice(0, 4), m = +String(iso || '').slice(5, 7); return y ? y + 543 - (m < 5 ? 1 : 0) : 0; }
+    const TH_DOW = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+    function thLongDate(iso) {
+      const p = String(iso || '').split('-'); if (p.length < 3) return '';
+      const d = new Date(+p[0], +p[1] - 1, +p[2]); if (isNaN(d)) return '';
+      return `วัน${TH_DOW[d.getDay()]}ที่ ${+p[2]} ${THMONTHS_CAL[+p[1] - 1]} พ.ศ. <b>${+p[0] + 543}</b>`;
+    }
+    function cfPaintWhen() {
+      const box = document.getElementById('cf-when-th'); if (!box) return;
+      const d = document.getElementById('conduct-date').value, t = document.getElementById('conduct-time').value;
+      if (!d) { box.className = 'cf-when-th bad'; box.innerHTML = '⚠️ ยังไม่ได้เลือกวันที่'; return; }
+      const ay = ayOfDate(d), bad = ay !== +currentAY;
+      box.className = 'cf-when-th' + (bad ? ' bad' : '');
+      box.innerHTML = '📌 ' + thLongDate(d) + (t ? ` · ${escHtml(t)} น.` : '') +
+        (bad ? `<span class="w">⚠️ อยู่ในปีการศึกษา ${ay} ไม่ใช่ปี ${currentAY} — ถ้าเลือกปีผิด แตะช่องวันที่แล้วแก้ปีก่อนบันทึก</span>` : '');
+    }
+    // ถามก่อนบันทึก ถ้าวันที่ไม่อยู่ในปีการศึกษาที่ดูอยู่ — คืน true = บันทึกต่อ
+    async function confirmOtherYear(iso) {
+      const ay = ayOfDate(iso);
+      if (!iso || ay === +currentAY) return true;
+      const r = await edFire('slip', {
+        html: edHero('📅', 'ตรวจสอบปีอีกครั้ง', `วันที่ที่เลือก: ${thDateShort(iso)}`) +
+          `<div class="ed-body"><div class="pw-note" style="margin:0">วันที่นี้อยู่ใน <b>ปีการศึกษา ${ay}</b> ไม่ใช่ปี ${currentAY} ที่ใช้อยู่<br>ถ้าบันทึกไป รายการจะ <b>ไม่ถูกนับคะแนน</b> ในปี ${currentAY} (เห็นในรายการโดยติดป้าย "ปีการศึกษา ${ay}")</div></div>`,
+        // ปุ่มหลัก = กลับไปแก้ (ทางที่ปลอดภัย) · บันทึกปีอื่นต้องกดปุ่มรองเอง · ปิดหน้าต่างเฉยๆ = ไม่บันทึก
+        confirmButtonText: '✏️ กลับไปแก้วันที่', cancelButtonText: `บันทึกเป็นปี ${ay} ตามที่เลือก`, focusConfirm: true
+      });
+      return !!(r && r.dismiss === Swal.DismissReason.cancel);
+    }
+
     function showConductForm(studentName, className) {
       showView('view-conduct');
       document.getElementById('conduct-student-name').value = studentName;
@@ -8018,6 +8131,8 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       document.getElementById('conduct-date').value = localDateStr(now); // วันที่ตามเวลาเครื่อง ไม่ใช่ UTC
       document.getElementById('conduct-date').max = localDateStr(now);
       document.getElementById('conduct-time').value = now.toTimeString().slice(0,5);
+      ['conduct-date', 'conduct-time'].forEach(id => { const el = document.getElementById(id); if (!el.dataset.whenBound) { el.dataset.whenBound = '1'; el.addEventListener('input', cfPaintWhen); el.addEventListener('change', cfPaintWhen); } });
+      cfPaintWhen();
       document.getElementById('conduct-description').value = '';
       document.getElementById('conduct-points').value = '0';
       document.getElementById('cf-q').value = ''; cfFilter = ''; cfNow = null;
@@ -8088,6 +8203,15 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#10b981;-
       let tStr = document.getElementById('conduct-time').value;
       if (!ruleIdx || !points || !dStr || !tStr) { unlockButton(btn); MySwal.fire('ข้อมูลไม่ครบ', !ruleIdx ? 'กรุณาเลือกข้อที่ทำผิดก่อน' : 'กรุณากรอกวันที่ เวลา และคะแนนให้ครบ', 'warning'); return; }
       if (dStr > localDateStr(new Date())) { unlockButton(btn); MySwal.fire('วันที่ไม่ถูกต้อง', 'วันที่กระทำผิดต้องไม่เกินวันนี้', 'warning'); return; }
+      if (ayOfDate(dStr) !== +currentAY && saveConductData.skipYear !== dStr) {
+        unlockButton(btn);
+        confirmOtherYear(dStr).then(go => {
+          if (go) { saveConductData.skipYear = dStr; saveConductData(); return; }
+          const el = document.getElementById('conduct-date'); try { el.scrollIntoView({ block: 'center' }); el.focus(); } catch (e) {}
+        });
+        return;
+      }
+      saveConductData.skipYear = null;
       let dateObj = new Date(dStr);
       const thMonths = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
       let monthStr = thMonths[dateObj.getMonth()];
