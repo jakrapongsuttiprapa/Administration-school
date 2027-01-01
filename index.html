@@ -2250,6 +2250,45 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
 .swal2-popup:not(.pw-pop):not(.he-pop):not(.monitor-pop):not(.swal2-toast):not(.swal2-loading)::before{height:4px;background:linear-gradient(90deg,#6a1540,#9b2a62 55%,#c7a05a)}
 .swal2-popup:not(.pw-pop):not(.he-pop):not(.monitor-pop):not(.swal2-toast) .swal2-styled.swal2-confirm:not([style*="background"]){background:linear-gradient(135deg,#5f1130,#931f45)!important}
 :focus-visible{outline-color:rgba(199,160,90,.75)}
+
+/* ===== ตารางติ๊กแบบกระชับ (ม.ค. 70): 1 ข้อ = 1 แถว ===== */
+.stu-in{padding:12px 12px 12px 18px}
+.stu-top{display:flex;align-items:center;gap:10px}
+.stu-no{width:32px;height:32px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px;font-weight:600}
+.stu-name{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.3;color:#2b1620;overflow-wrap:anywhere}
+.stu-all{flex:none;min-height:40px;padding:0 13px;border-radius:12px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(135deg,#1a7556,#2aa078);white-space:nowrap}
+.stu-all:active{transform:scale(.97)}
+.stu-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-top:8px;font-size:12px;font-weight:500}
+.stu-m{white-space:nowrap}.stu-m b{font-weight:700;font-variant-numeric:tabular-nums}
+.stu-chip{padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.stu-pr{display:flex;align-items:center;gap:8px;margin-top:6px}
+.stu-pr-t{flex:1;height:4px;border-radius:9px;background:#f1eef0;overflow:hidden}
+.stu-prog-bar{height:100%;border-radius:9px;transition:width .3s ease}
+.stu-prog-text{font-size:11px;font-weight:500;color:#85777e;white-space:nowrap}
+.vf-card{background:#fff;border:1px solid #ece7ea;border-radius:20px}.vf-card .stu-in{padding-left:12px}
+.rq-list{margin-top:8px;border-top:1px solid #ece7ea;display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
+.rule-box.rq{display:flex;align-items:center;gap:8px;min-height:44px;padding:2px 0;border:0!important;border-bottom:1px solid #f1eef0!important;border-radius:0;background:transparent!important}
+.rq .rule-name{flex:1;min-width:0;font-size:14px;font-weight:500;line-height:1.25;color:#3b2a32}
+.rq-seg{display:flex;gap:4px;flex:none}
+.rq-o{height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid #e6e0e4;background:#fff;color:#7b6d74;font-size:13px;font-weight:500;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.rq-p{width:52px}.rq-f{width:60px}.rq-w,.rq-n{width:36px}.rq-n{font-size:15px}
+.rq-o:has(:checked){font-weight:600;color:#fff}
+.rq-p:has(:checked){background:#1d7a5c;border-color:#1d7a5c}
+.rq-f:has(:checked){background:#b5303f;border-color:#b5303f}
+.rq-w:has(:checked){background:#fbefd0;border-color:#ecd49a;color:#96640f}
+.rq-n:has(:checked){background:#e7e2e6;border-color:#d6cfd4;color:#54474e}
+.rq:has(.rq-f :checked) .rule-name{color:#a62a38;font-weight:600}
+.rule-auto.rq{min-height:32px}.rule-auto.rq .rule-name{color:#9a8d94;font-size:13px;font-weight:400}
+.rule-auto.rq .rule-auto-pill{min-height:0;padding:0;background:none;color:#9a8d94;font-size:12px;font-weight:400}
+.rule-locked.rq .rule-name{color:#7b6d74}.rq-lock{min-width:84px;padding:5px 12px;border-radius:10px;text-align:center;font-size:13px;font-weight:600}
+@media (min-width:768px){.rq-list{grid-template-columns:repeat(2,minmax(0,1fr))}.stu-in{padding:14px 20px 14px 24px}.vf-card .stu-in{padding-left:20px}}
+@media (min-width:1024px){.rq-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:374px){.rq .rule-name{font-size:13px}.rq-p{width:46px}.rq-f{width:56px}.rq-w,.rq-n{width:32px}.rq-seg{gap:3px}}
+/* เช็คชื่อ: ชื่อ 1 แถว + ปุ่ม 4 ช่องในแถวเดียว */
+.att-in{padding:10px 12px 10px 18px}.att-row{display:flex;flex-direction:column;gap:8px}
+.att-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.att-o{height:42px;font-size:13px;font-weight:600;white-space:nowrap}.att-i{display:none}
+@media (min-width:768px){.att-row{flex-direction:row;align-items:center;gap:12px}.att-seg{width:430px;flex:none}.att-i{display:inline-flex}.att-in{padding:10px 16px 10px 22px}}
 </style>
 </head>
 <body class="text-gray-800 min-h-screen flex flex-col relative" onload="initDashboard()">
@@ -2605,7 +2644,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
           </div>
         </div>
       </div>
-      <div id="students-container" class="space-y-5"></div>
+      <div id="students-container" class="space-y-3"></div>
       <div class="sv-dock no-print">
         <button id="btn-save-inspection" onclick="saveData()" class="sv-btn" style="--s1:#5f1130;--s2:#931f45;--s3:#fb7185">
           <span class="sv-ico" aria-hidden="true">💾</span>
@@ -2827,7 +2866,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       <div class="overflow-x-auto whitespace-nowrap mb-4 pb-2 no-scrollbar no-print">
         <div id="attendance-class-tabs" class="flex gap-2 inline-flex px-1"></div>
       </div>
-      <div id="attendance-students-container" class="space-y-3"></div>
+      <div id="attendance-students-container" class="space-y-2"></div>
       <div class="sv-dock no-print">
         <button id="btn-save-attendance" onclick="saveAttendanceData()" class="sv-btn" style="--s1:#0f4351;--s2:#1b6a7c;--s3:#22d3ee">
           <span class="sv-ico" aria-hidden="true">💾</span>
@@ -3089,7 +3128,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       <div class="ft-pills" aria-hidden="true"><span>👔 แต่งกาย</span><span>✅ เช็คชื่อ</span><span>⚖️ พฤติกรรม</span><span>📊 รายงาน</span></div>
       <div class="ft-line" aria-hidden="true"></div>
       <div class="ft-bottom">
-        <p class="ft-copy">© 2026 · พัฒนาโดย <b>ครูโอ๊ต</b> <span class="ft-heart" aria-label="ด้วยใจ">💗</span></p>
+        <p class="ft-copy">© <span id="ft-year">2026</span> · พัฒนาโดย <b>ครูโอ๊ต</b> <span class="ft-heart" aria-label="ด้วยใจ">💗</span></p>
         <span class="ft-acts"><button type="button" class="ft-top ft-app" data-pwa-btn hidden onclick="pwaInstall()">📲 ติดตั้งเป็นแอป</button><button type="button" class="ft-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="กลับขึ้นด้านบน">↑ ขึ้นด้านบน</button></span>
       </div>
     </div>
@@ -3257,7 +3296,13 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
     function ruleHidden(rule, cls) { return rule === SCARF_RULE && !isM6Class(cls); }
     function ruleAutoHtml(rule, radName, name) {
       const why = rule === 'โบว์' ? 'นักเรียนชาย' : rule === 'หนวดเครา' ? 'นักเรียนหญิง' : '';
-      return `<div class="rule-box rule-auto rounded-2xl border p-3" data-state="na"><div class="rule-auto-h"><span class="rule-dot"></span><span class="rule-name">${rule}</span></div><div class="rule-auto-pill">– ไม่ต้องตรวจ · อัตโนมัติ${why ? ' (' + why + ')' : ''}</div><input type="radio" name="${radName}" value="ไม่ต้องใส่" checked hidden></div>`;
+      return `<div class="rule-box rule-auto rq" data-state="na"><span class="rule-name">${rule}</span><span class="rule-auto-pill">ไม่ต้องตรวจ${why ? ' (' + why + ')' : ''}</span><input type="radio" name="${radName}" value="ไม่ต้องใส่" checked hidden></div>`;
+    }
+    // แถวตรวจแบบกระชับ: ชื่อข้ออยู่ซ้าย ปุ่มอยู่ขวาในแถวเดียว (ใช้ร่วมกันทั้งหน้าครูและหน้าฝ่ายปกครอง · ชื่อ/ค่า radio เหมือนเดิม)
+    const RQ_OPTS = [['ผ่าน', 'ผ่าน', 'p'], ['ไม่ผ่าน', 'ไม่ผ่าน', 'f'], ['ยังไม่ตรวจ', 'รอ', 'w'], ['ไม่ต้องใส่', '–', 'n']];
+    function ruleRowHtml(rule, radName, val) {
+      return `<div class="rule-box rq" data-state="pending" role="radiogroup" aria-label="${rule}"><span class="rule-name">${rule}</span><span class="rq-seg">` +
+        RQ_OPTS.map(([v, t, k]) => `<label class="seg-opt rq-o rq-${k}" title="${v}"><input type="radio" name="${radName}" value="${v}" aria-label="${v}" class="hidden" ${val === v ? 'checked' : ''}>${t}</label>`).join('') + `</span></div>`;
     }
     const ruleHiddenInput = (radName) => `<input type="radio" name="${radName}" value="ไม่ต้องใส่" checked hidden>`;
     const ALL_CLASSES = ['ม.4/1','ม.4/2','ม.4/3','ม.4/4','ม.5/1','ม.5/2','ม.5/3','ม.5/4','ม.6/1','ม.6/2','ม.6/3','ม.6/4'];
@@ -3366,6 +3411,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
     }
 
     function initDashboard() {
+      const fy = document.getElementById('ft-year'); if (fy) fy.textContent = new Date().getFullYear();
       showView('view-home');
       initSemester();
       loadRuleTiers();
@@ -3391,6 +3437,12 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
 
     // ─── Skeleton การ์ดกลาง ใช้ร่วมกันได้ทุกหน้าที่ต้องโหลดรายชื่อ/รายงาน ───
     // แสดงแทนที่ SweetAlert แบบบล็อกหน้าจอ ให้ผู้ใช้เห็นโครงร่างของเนื้อหาที่กำลังจะมา ลื่นไหลกว่าเดิม
+    // โหลดไม่สำเร็จ: แทนโครงเทาด้วยข้อความ + ปุ่มลองใหม่ (เดิมบางหน้าค้างเป็นโครงเทา/หน้าว่าง)
+    function loadFailCard(box, retry, msg) {
+      box = typeof box === 'string' ? document.getElementById(box) : box; if (!box) return;
+      box.innerHTML = `<div class="cd-empty"><div class="text-4xl mb-2" aria-hidden="true">📡</div><div class="font-bold text-gray-700">${escHtml(msg || 'เชื่อมต่อระบบไม่สำเร็จ')}</div><div class="text-sm text-gray-500 mt-1">ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</div><button type="button" class="stu-all mt-4" data-retry>ลองใหม่</button></div>`;
+      box.querySelector('[data-retry]').addEventListener('click', retry);
+    }
     function cardSkeletonRows(n, cols) {
       cols = cols || 3;
       let colClass = cols === 1 ? '' : (cols === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3');
@@ -3441,7 +3493,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       const $ = (id) => document.getElementById(id);
       $('semprog-title').textContent = 'ภาคเรียนที่ ' + res.semester + ' · ปีการศึกษา ' + res.academicYear;
       const badge = $('semprog-badge'), base = 'spx-badge ';
-      if (res.status === 'running') { badge.textContent = 'เหลืออีก ' + res.daysLeft + ' วัน'; badge.className = base + 'spx-run'; }
+      if (res.status === 'running') { badge.textContent = +res.daysLeft > 0 ? 'เหลืออีก ' + res.daysLeft + ' วัน' : 'วันสุดท้ายของเทอม'; badge.className = base + 'spx-run'; }
       else if (res.status === 'before') { badge.textContent = 'เปิดภาคเรียนในอีก ' + res.daysToStart + ' วัน'; badge.className = base + 'spx-before'; }
       else { badge.textContent = 'สิ้นสุดภาคเรียนแล้ว'; badge.className = base + 'spx-done'; }
       $('semprog-from').textContent = thDateShort(res.start); $('semprog-to').textContent = thDateShort(res.end); $('semprog-pct').textContent = res.pct + '%';
@@ -3869,6 +3921,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       teacher:    { c: ['#5f1130', '#931f45', '#fda4af'], icon: '📋', kicker: 'TEACHER',    title: 'สำหรับคุณครู',        sub: 'ยืนยันตัวตนเพื่อตรวจการแต่งกาย',            label: 'รหัสผ่านคุณครู',     note: '🔒 ใช้รหัสผ่านคุณครูที่ฝ่ายปกครองแจ้งไว้' },
       late:       { c: ['#6f2f12', '#a5511d', '#fcd34d'], icon: '⏰', kicker: 'TEACHER',    title: 'บันทึกมาสายด่วน',     sub: 'ยืนยันตัวตนก่อนบันทึกนักเรียนมาสาย',       label: 'รหัสผ่านคุณครู',     note: '🔒 ใช้รหัสผ่านคุณครูที่ฝ่ายปกครองแจ้งไว้' },
       attTeacher: { c: ['#0f4351', '#1b6a7c', '#67e8f9'], icon: '✅', kicker: 'TEACHER',    title: 'เช็คชื่อเรียน',        sub: 'ยืนยันตัวตนเพื่อบันทึกการมาเรียน',          label: 'รหัสผ่านคุณครู',     note: '🔒 ใช้รหัสผ่านคุณครูที่ฝ่ายปกครองแจ้งไว้' },
+      contactOpen: { c: ['#0d4538', '#1a7059', '#6ee7b7'], icon: '📞', kicker: 'TEACHER', title: 'เปิดสมุดโทรศัพท์', sub: 'เบอร์โทรเป็นข้อมูลส่วนตัว เปิดดูได้เฉพาะคุณครู', label: 'รหัสผ่านคุณครู', note: '🔒 กรอกครั้งเดียว ใช้ได้จนกว่าจะปิดเว็บ' },
       contact:    { c: ['#0d4538', '#1a7059', '#6ee7b7'], icon: '📞', kicker: 'TEACHER',    title: 'ยืนยันก่อนบันทึก',     sub: 'การแก้ไขหรือลบเบอร์โทรศัพท์ต้องยืนยันทุกครั้ง', label: 'รหัสผ่านคุณครู',     note: '🔒 ใช้รหัสผ่านคุณครูที่ฝ่ายปกครองแจ้งไว้' },
       discipline: { c: ['#272a66', '#41469c', '#a5b4fc'], icon: '🛡️', kicker: 'DISCIPLINE', title: 'ฝ่ายปกครอง',          sub: 'รายงาน · ศูนย์งานค้าง · สรุปภาคเรียน',      label: 'รหัสผ่านฝ่ายปกครอง', note: '🔒 เฉพาะครูฝ่ายปกครองเท่านั้น' },
       attDisc:    { c: ['#0f4351', '#1b6a7c', '#67e8f9'], icon: '📈', kicker: 'DISCIPLINE', title: 'สถิติการมาเรียน',     sub: 'รายงานขาด สาย ลา ของทุกห้อง',               label: 'รหัสผ่านฝ่ายปกครอง', note: '🔒 เฉพาะครูฝ่ายปกครองเท่านั้น' },
@@ -4085,7 +4138,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
         if (status === 'fail') fail++; else if (status === 'pending') pending++; else pass++;
         if (nPend) incomplete++; else complete++;
         const chip = card.querySelector('.stu-chip');
-        if (chip) chip.textContent = status === 'pass' ? '✓ ผ่านครบทุกข้อ' : (status === 'fail' ? `✕ ไม่ผ่าน ${nFail} ข้อ` + (nPend ? ` · ยังไม่ตรวจ ${nPend}` : '') : `◔ ยังไม่ตรวจ ${nPend} ข้อ`);
+        if (chip) chip.textContent = status === 'pass' ? '✓ ผ่านครบ' : (status === 'fail' ? `✕ ไม่ผ่าน ${nFail}` + (nPend ? ` · รอ ${nPend}` : '') : `ยังไม่ตรวจ ${nPend} ข้อ`);
         const done = nRules - nPend;
         const bar = card.querySelector('.stu-prog-bar'); if (bar) bar.style.width = (nRules ? Math.round(done / nRules * 100) : 0) + '%';
         const pt = card.querySelector('.stu-prog-text'); if (pt) pt.textContent = `${done}/${nRules} ข้อ`;
@@ -4205,24 +4258,16 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       const container = document.getElementById('students-container');
       if (currentStudents.length === 0) { container.innerHTML = `<div class="text-center p-12 glass-card rounded-3xl text-pink-600 font-bold text-xl shadow">ไม่มีรายชื่อนักเรียนในห้องนี้</div>`; recomputeTeacherStats(); return; }
       const esc = (t) => (t || '').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-      const OPTS = [
-        ['ผ่าน', '✓ ผ่าน', 'has-[:checked]:bg-emerald-500 has-[:checked]:border-emerald-500 has-[:checked]:text-white has-[:checked]:shadow-md'],
-        ['ไม่ผ่าน', '✕ ไม่ผ่าน', 'has-[:checked]:bg-rose-500 has-[:checked]:border-rose-500 has-[:checked]:text-white has-[:checked]:shadow-md'],
-        ['ยังไม่ตรวจ', '◔ ยังไม่ตรวจ', 'has-[:checked]:bg-amber-100 has-[:checked]:border-amber-300 has-[:checked]:text-amber-700'],
-        ['ไม่ต้องใส่', '–', 'has-[:checked]:bg-gray-300 has-[:checked]:border-gray-300 has-[:checked]:text-gray-700']
-      ];
       // สร้าง HTML ทั้งหมดเป็นสตริงเดียวก่อน แล้วค่อยเขียนลง DOM ครั้งเดียว (การ์ดนี้มี 14 กฎ × 4 ตัวเลือก = 56 ช่องต่อคน)
       const cardsHtml = currentStudents.map((student, sIndex) => {
         const monitorCommentHtml = student.monitorComment ? `<div class="mt-3 text-xs font-medium text-purple-700 bg-purple-50 border border-purple-100 rounded-xl px-3 py-2 flex items-start gap-1.5"><span class="flex-shrink-0">👑</span><span><b>หัวหน้าห้องแจ้งไว้:</b> ${esc(student.monitorComment)}</span></div>` : '';
         const sum = student.summary || { absent: 0, late: 0, leave: 0, conductScore: 100, conductIncidents: 0 };
         const scoreColor = sum.conductScore >= 80 ? 'emerald' : (sum.conductScore >= 60 ? 'amber' : 'rose');
-        const summaryHtml = `<div class="flex flex-wrap gap-1.5 my-3 text-xs">
-          <span class="inline-flex items-center gap-1 bg-rose-50 text-rose-600 border border-rose-100 px-2.5 py-1 rounded-full font-extrabold whitespace-nowrap">ขาด <b class="tabular">${sum.absent}</b></span>
-          <span class="inline-flex items-center gap-1 bg-orange-50 text-orange-600 border border-orange-100 px-2.5 py-1 rounded-full font-extrabold whitespace-nowrap">สาย <b class="tabular">${sum.late}</b></span>
-          <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-600 border border-amber-100 px-2.5 py-1 rounded-full font-extrabold whitespace-nowrap">ลา <b class="tabular">${sum.leave}</b></span>
-          <span class="inline-flex items-center gap-1 bg-${scoreColor}-50 text-${scoreColor}-700 border border-${scoreColor}-100 px-2.5 py-1 rounded-full font-extrabold whitespace-nowrap">⭐ พฤติกรรม <b class="tabular">${sum.conductScore}</b></span>
+        const summaryHtml = `<div class="stu-meta">
+          <div class="stu-chip">ยังไม่ตรวจ</div>
+          <span class="stu-m text-rose-600">ขาด <b>${sum.absent}</b></span><span class="stu-m text-orange-600">สาย <b>${sum.late}</b></span><span class="stu-m text-amber-600">ลา <b>${sum.leave}</b></span><span class="stu-m text-${scoreColor}-700">พฤติกรรม <b>${sum.conductScore}</b></span>
         </div>`;
-        let rulesHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">`;
+        let rulesHtml = `<div class="rq-list">`;
         const sCls = student.className || currentClass;
         ruleItems.forEach((rule, rIndex) => {
           const radName = `st_${sIndex}_rule_${rIndex}`;
@@ -4233,25 +4278,20 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
           if (currentLockedRules.indexOf(rule) !== -1) {
             // ข้อที่ถูกล็อก: ครูดูได้อย่างเดียว แก้ไขไม่ได้ (ฝ่ายปกครองเท่านั้นที่ตรวจข้อนี้ได้ ผ่านหน้าตรวจสอบซ้ำ)
             const lockedBadge = savedVal === 'ผ่าน' ? 'bg-green-100 text-green-700' : (savedVal === 'ไม่ผ่าน' ? 'bg-red-100 text-red-700' : (savedVal === 'ไม่ต้องใส่' ? 'bg-gray-200 text-gray-700' : 'bg-amber-100 text-amber-700'));
-            rulesHtml += `<div class="rule-box rule-locked rounded-2xl border p-3 opacity-90" data-state="pending"><div class="flex items-center gap-2 mb-2.5"><span class="rule-dot w-2 h-2 rounded-full bg-gray-400 flex-shrink-0"></span><span class="rule-name text-sm font-extrabold text-gray-500">🔒 ${rule}</span><span class="text-[10px] font-bold text-gray-400">(เฉพาะฝ่ายปกครอง)</span></div><div class="${lockedBadge} text-sm font-extrabold text-center py-2.5 rounded-xl">${savedVal}</div><input type="radio" name="${radName}" value="${savedVal}" class="hidden" checked></div>`;
-          } else {
-            const opts = OPTS.map(([val, label, cls]) => `<label class="seg-opt flex items-center justify-center gap-1 cursor-pointer h-10 rounded-xl border text-[13px] font-extrabold select-none transition bg-white border-gray-200 text-gray-400 hover:border-gray-300 ${cls}"${val === 'ไม่ต้องใส่' ? ' title="ไม่ต้องใส่"' : ''}><input type="radio" name="${radName}" value="${val}" class="hidden" ${savedVal === val ? 'checked' : ''}>${label}</label>`).join('');
-            rulesHtml += `<div class="rule-box rounded-2xl border border-gray-200 bg-white p-3" data-state="pending"><div class="flex items-center gap-2 mb-2.5"><span class="rule-dot w-2 h-2 rounded-full bg-amber-400 flex-shrink-0"></span><span class="rule-name text-sm font-extrabold text-gray-700">${rule}</span></div><div class="grid grid-cols-2 gap-1.5">${opts}</div></div>`;
-          }
+            rulesHtml += `<div class="rule-box rule-locked rq" data-state="pending"><span class="rule-name">🔒 ${rule}</span><span class="rq-lock ${lockedBadge}" title="เฉพาะฝ่ายปกครอง">${savedVal}</span><input type="radio" name="${radName}" value="${savedVal}" class="hidden" checked></div>`;
+          } else rulesHtml += ruleRowHtml(rule, radName, savedVal);
         });
         rulesHtml += `</div>`;
-        return `<div class="stu-card relative overflow-hidden bg-white rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition mb-4" data-status="pending" data-incomplete="1" data-sidx="${sIndex}">
+        return `<div class="stu-card relative overflow-hidden bg-white rounded-3xl border border-gray-100 shadow-md" data-status="pending" data-incomplete="1" data-sidx="${sIndex}">
           <div class="stu-accent absolute left-0 top-0 bottom-0 w-1.5"></div>
-          <div class="p-4 md:p-6 pl-5 md:pl-7">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3 flex-1 min-w-[12rem]">
-                <span class="w-11 h-11 rounded-2xl no-medal no-garnet font-black flex items-center justify-center flex-shrink-0 tabular">${sIndex + 1}</span>
-                <div class="min-w-0"><div class="font-extrabold text-lg text-gray-800 leading-tight break-words">${esc(student.name)}</div><div class="stu-chip inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full mt-1 bg-amber-100 text-amber-700">◔ ยังไม่ตรวจ</div></div>
-              </div>
-              <button type="button" onclick="markAllPass(${sIndex})" class="text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white px-4 py-2.5 rounded-xl shadow-md transition flex-shrink-0 whitespace-nowrap">✓ ผ่านทั้งหมด</button>
+          <div class="stu-in">
+            <div class="stu-top">
+              <span class="stu-no no-medal no-garnet tabular">${sIndex + 1}</span>
+              <div class="stu-name">${esc(student.name)}</div>
+              <button type="button" onclick="markAllPass(${sIndex})" class="stu-all">✓ ผ่านทั้งหมด</button>
             </div>
-            ${monitorCommentHtml}${summaryHtml}
-            <div class="flex items-center gap-2 mb-3"><div class="flex-1 h-1.5 rounded-full bg-gray-100 overflow-hidden"><div class="stu-prog-bar h-full rounded-full bg-gradient-to-r from-pink-400 to-rose-500" style="width:0%;transition:width .4s ease"></div></div><span class="stu-prog-text text-[11px] font-bold text-gray-400 tabular whitespace-nowrap">0/${ruleItems.length} ข้อ</span></div>
+            ${summaryHtml}${monitorCommentHtml}
+            <div class="stu-pr"><div class="stu-pr-t"><div class="stu-prog-bar" style="width:0%"></div></div><span class="stu-prog-text tabular">0/${ruleItems.length} ข้อ</span></div>
             ${rulesHtml}
           </div></div>`;
       }).join('');
@@ -4387,34 +4427,30 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       if (students.length === 0) { container.innerHTML = `<div class="text-center p-12 card-flat rounded-2xl text-cyan-600 font-extrabold text-xl">ไม่มีรายชื่อนักเรียนในห้องนี้</div>`; return; }
       const esc = (t) => (t || '').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       const cardsHtml = students.map((student, sIndex) => {
-        let headerHtml = `<div class="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-cyan-100 pb-3">
-          <div class="font-bold text-lg text-gray-800 flex items-center gap-2.5 min-w-0"><span class="bg-cyan-100 text-cyan-600 w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0">${sIndex + 1}</span> ${esc(student.name)}</div>
-          <button type="button" onclick="markAllPassVerify(${sIndex})" class="text-xs font-bold bg-green-100 text-green-700 hover:bg-green-200 px-3 py-2 rounded-lg border border-green-200 transition flex-shrink-0 whitespace-nowrap">✅ ผ่านทั้งหมด</button>
+        let headerHtml = `<div class="stu-top">
+          <span class="stu-no bg-cyan-100 text-cyan-600 tabular">${sIndex + 1}</span>
+          <div class="stu-name">${esc(student.name)}</div>
+          <button type="button" onclick="markAllPassVerify(${sIndex})" class="stu-all">✓ ผ่านทั้งหมด</button>
         </div>`;
 
-        let monitorCommentHtml = student.monitorComment ? `<div class="mb-3 -mt-1 text-xs font-medium text-purple-700 bg-purple-50 border border-purple-100 rounded-lg px-3 py-2 flex items-start gap-1.5"><span class="flex-shrink-0">👑</span><span><b>หัวหน้าห้องแจ้งไว้:</b> ${esc(student.monitorComment)}</span></div>` : '';
+        let monitorCommentHtml = student.monitorComment ? `<div class="mt-2 text-xs font-medium text-purple-700 bg-purple-50 border border-purple-100 rounded-lg px-3 py-2 flex items-start gap-1.5"><span class="flex-shrink-0">👑</span><span><b>หัวหน้าห้องแจ้งไว้:</b> ${esc(student.monitorComment)}</span></div>` : '';
 
         let sum = student.summary || { absent: 0, late: 0, leave: 0, conductScore: 100, conductIncidents: 0 };
         let scoreColor = sum.conductScore >= 80 ? 'green' : (sum.conductScore >= 60 ? 'amber' : 'red');
-        let summaryStatsHtml = `<div class="flex flex-wrap gap-1.5 mb-3 text-xs">
-          <span class="bg-red-50 text-red-600 border border-red-200 px-2.5 py-1 rounded-lg font-bold">ขาด ${sum.absent}</span>
-          <span class="bg-orange-50 text-orange-600 border border-orange-200 px-2.5 py-1 rounded-lg font-bold">สาย ${sum.late}</span>
-          <span class="bg-yellow-50 text-yellow-600 border border-yellow-200 px-2.5 py-1 rounded-lg font-bold">ลา ${sum.leave}</span>
-          <span class="bg-${scoreColor}-50 text-${scoreColor}-700 border border-${scoreColor}-200 px-2.5 py-1 rounded-lg font-bold">⭐ พฤติกรรม ${sum.conductScore} คะแนน</span>
-        </div>`;
+        let summaryStatsHtml = `<div class="stu-meta"><span class="stu-m text-red-600">ขาด <b>${sum.absent}</b></span><span class="stu-m text-orange-600">สาย <b>${sum.late}</b></span><span class="stu-m text-amber-600">ลา <b>${sum.leave}</b></span><span class="stu-m text-${scoreColor === 'red' ? 'red-600' : scoreColor + '-700'}">พฤติกรรม <b>${sum.conductScore}</b></span></div>`;
 
         // ฝ่ายปกครองตรวจได้ทุกข้อโดยตรง ไม่มีการล็อกหรือรอครูตรวจก่อนเลย (ต่างจากหน้าครูที่ข้อล็อกจะถูกปิดไว้)
-        let rulesHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">`;
+        let rulesHtml = `<div class="rq-list">`;
         ruleItems.forEach((rule, rIndex) => {
           let radName = `verify_rule_${sIndex}_${rIndex}`;
           const vCls = (verifyLoaded && verifyLoaded.cls) || currentVerifyClass;
           if (ruleNA(rule, vCls, student.name)) { rulesHtml += ruleHidden(rule, vCls) ? ruleHiddenInput(radName) : ruleAutoHtml(rule, radName, student.name); return; }
           let val = (student.results && student.results[rule]) || 'ยังไม่ตรวจ';
-          rulesHtml += `<div class="bg-gray-50 p-3 rounded-xl border border-gray-200"><div class="text-sm font-bold text-gray-700 mb-2">${rule}</div><div class="grid grid-cols-2 gap-1.5 text-sm font-bold bg-white p-1 rounded-lg border border-gray-100"><label class="flex items-center justify-center gap-1 cursor-pointer py-1.5 rounded-md has-[:checked]:bg-green-100 has-[:checked]:text-green-700 text-gray-500"><input type="radio" name="${radName}" value="ผ่าน" class="hidden" ${val === 'ผ่าน' ? 'checked' : ''}> ผ่าน</label><label class="flex items-center justify-center gap-1 cursor-pointer py-1.5 rounded-md has-[:checked]:bg-red-100 has-[:checked]:text-red-700 text-gray-500"><input type="radio" name="${radName}" value="ไม่ผ่าน" class="hidden" ${val === 'ไม่ผ่าน' ? 'checked' : ''}> ไม่ผ่าน</label><label class="flex items-center justify-center gap-1 cursor-pointer py-1.5 rounded-md has-[:checked]:bg-amber-100 has-[:checked]:text-amber-700 text-gray-500"><input type="radio" name="${radName}" value="ยังไม่ตรวจ" class="hidden" ${val === 'ยังไม่ตรวจ' ? 'checked' : ''}> ยังไม่ตรวจ</label><label class="flex items-center justify-center gap-1 cursor-pointer py-1.5 rounded-md has-[:checked]:bg-gray-200 has-[:checked]:text-gray-800 text-gray-500"><input type="radio" name="${radName}" value="ไม่ต้องใส่" class="hidden" ${val === 'ไม่ต้องใส่' ? 'checked' : ''}> -</label></div></div>`;
+          rulesHtml += ruleRowHtml(rule, radName, val);
         });
         rulesHtml += `</div>`;
 
-        return `<div class="bg-white rounded-2xl p-4 md:p-6 mb-4 border border-gray-200">${headerHtml}${monitorCommentHtml}${summaryStatsHtml}${rulesHtml}</div>`;
+        return `<div class="vf-card"><div class="stu-in">${headerHtml}${summaryStatsHtml}${monitorCommentHtml}${rulesHtml}</div></div>`;
       }).join('');
       container.innerHTML = cardsHtml;
       draftAfterRender('verify');
@@ -4482,7 +4518,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
           return;
         }
         renderDisciplineReport(reportData, startMonth, endMonth);
-      }).catch(() => { if (live()) { document.getElementById('discipline-report-container').innerHTML = ''; MySwal.fire('ผิดพลาด', 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error'); } });
+      }).catch(() => { if (live()) loadFailCard('discipline-report-container', () => loadDisciplineData(startMonth, endMonth)); });
     }
 
     function renderDisciplineReport(reportData, startMonth, endMonth) {
@@ -4565,7 +4601,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
             <div class="flex items-start justify-between gap-3">
               <div class="font-bold text-gray-800 flex items-center gap-2.5 min-w-0">
                 <span class="text-[11px] text-gray-400 font-black flex-shrink-0 w-5">${idx + 1}</span>
-                <span class="break-words">${studentName}</span>
+                <span class="break-words">${esc(studentName)}</span>
               </div>
               <span class="${sev.badge} text-[10px] font-extrabold px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">${sev.label}</span>
             </div>
@@ -7059,7 +7095,7 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       document.getElementById('attendance-students-container').innerHTML = cardSkeletonRows(3, 1);
       const myToken = ++attendanceLoadToken, date = currentAttDate;
       currentStudents = []; attLoaded = null;   // ระหว่างโหลด ห้ามบันทึก (เดิมจะเอารายชื่อห้องก่อนไปบันทึกเป็น "มาเรียน" ใส่ห้องใหม่)
-      callAPI('getStudentsForAttendance', { className: cls, dateStr: date }).then(students => {
+      callAPI('getStudentsForAttendance', { className: cls, dateStr: date, password: currentTeacherAuth }).then(students => {
         if (myToken !== attendanceLoadToken) return; // มีการสลับห้อง/คำขอใหม่กว่านี้แล้ว ทิ้งผลลัพธ์เก่านี้ไป
         if (!Array.isArray(students)) throw new Error('bad');
         currentStudents = students; attLoaded = { cls, date };
@@ -7083,13 +7119,13 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       // สร้าง HTML ทั้งหมดเป็นสตริงเดียวก่อน แล้วค่อยเขียนลง DOM ครั้งเดียว (เร็วกว่าสร้างทีละการ์ดแล้ว appendChild วนลูปมาก)
       const cardsHtml = currentStudents.map((student, sIndex) => {
         const savedVal = student.status || 'มาเรียน', savedTime = student.arrivalTime || '', radName = `att_${sIndex}`;
-        const opts = OPT.map(([v, icon, cls]) => `<label class="seg-opt flex-1 min-w-[78px] flex items-center justify-center gap-1 cursor-pointer h-11 rounded-xl border text-[13px] font-extrabold select-none transition bg-white border-gray-200 text-gray-400 hover:border-gray-300 ${cls}"><input type="radio" name="${radName}" value="${v}" class="hidden" ${savedVal === v ? 'checked' : ''} onchange="toggleLateTimeInput(${sIndex})"><span>${icon}</span>${v}</label>`).join('');
+        const opts = OPT.map(([v, icon, cls]) => `<label class="seg-opt att-o flex items-center justify-center gap-1 cursor-pointer rounded-xl border font-extrabold select-none transition bg-white border-gray-200 text-gray-400 hover:border-gray-300 ${cls}"><input type="radio" name="${radName}" value="${v}" class="hidden" ${savedVal === v ? 'checked' : ''} onchange="toggleLateTimeInput(${sIndex})"><span class="att-i">${icon}</span>${v}</label>`).join('');
         return `<div id="att_card_${sIndex}" class="att-card relative overflow-hidden bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition" data-st="${savedVal}">
           <div class="att-accent absolute left-0 top-0 bottom-0 w-1.5"></div>
-          <div class="p-3.5 md:p-4 pl-5 md:pl-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div class="font-extrabold text-gray-800 flex items-center gap-3 flex-1 min-w-[10rem]"><span class="w-9 h-9 rounded-xl no-medal no-aqua flex items-center justify-center text-sm flex-shrink-0 shadow-sm tabular">${sIndex + 1}</span><span class="break-words">${esc(student.name)}</span></div>
-              <div class="flex flex-wrap gap-1.5 md:w-[430px] md:flex-shrink-0">${opts}</div>
+          <div class="att-in">
+            <div class="att-row">
+              <div class="stu-name flex items-center gap-2.5"><span class="stu-no no-medal no-aqua tabular">${sIndex + 1}</span><span class="break-words">${esc(student.name)}</span></div>
+              <div class="att-seg">${opts}</div>
             </div>
             <div id="late_time_wrap_${sIndex}" class="${savedVal === 'มาสาย' ? '' : 'hidden'} mt-3 pt-3 border-t border-dashed border-orange-200 flex items-center gap-2.5">
               <span class="text-xs font-extrabold text-orange-600 whitespace-nowrap">⏰ เวลาที่มาถึง</span>
@@ -7173,12 +7209,11 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       callAPI('getAbsenceReport', { password: currentDisciplineAuth }).then(reportData => {
         if (!live()) return;
         if (reportData && reportData.error) {
-          document.getElementById('absence-stats-container').innerHTML = '';
-          MySwal.fire('ผิดพลาด', reportData.error, 'error');
+          loadFailCard('absence-stats-container', loadAbsenceReport, reportData.error);
           return;
         }
         renderAbsenceReport(reportData);
-      }).catch(() => MySwal.fire('ผิดพลาด', 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error'));
+      }).catch(() => { if (live()) loadFailCard('absence-stats-container', loadAbsenceReport); });
     }
 
     let abData = [], abFilter = '';
@@ -8052,9 +8087,9 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       const list = document.getElementById('rl-list');
       if (showSkeleton) { list.innerHTML = '<div class="skeleton h-16 rounded-2xl"></div>'.repeat(4); document.getElementById('rl-tiers').innerHTML = '<div class="skeleton h-24 rounded-2xl bg-white"></div>'.repeat(3); }
       return callAPI('getConductRulesAdmin', { password: currentDisciplineAuth }).then(res => {
-        if (!res || !res.success) { list.innerHTML = ''; MySwal.fire('ผิดพลาด', (res && res.message) || 'โหลดเกณฑ์ไม่สำเร็จ', 'error'); return; }
+        if (!res || !res.success) { document.getElementById('rl-tiers').innerHTML = ''; loadFailCard(list, () => loadConductRules(true), (res && res.message) || 'โหลดเกณฑ์ไม่สำเร็จ'); return; }
         rlData = res; renderConductRules();
-      }).catch(() => { list.innerHTML = '<div class="cd-empty text-rose-500">❌ โหลดไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</div>'; });
+      }).catch(() => { document.getElementById('rl-tiers').innerHTML = ''; loadFailCard(list, () => loadConductRules(true)); });
     }
     function renderConductRules() {
       const esc = escHtml, rules = rlData.rules || [];
@@ -8353,13 +8388,29 @@ div:where(.swal2-container) .swal2-popup.swal2-toast{--t1:#047857;--t2:#1f9a70;-
       if (selectedClass) {
         showView('view-contact');
         document.getElementById('contact-display-class').innerText = selectedClass;
-        document.getElementById('contact-students-container').innerHTML = cardSkeletonRows(3, 1);
-        const live = freshCall('contacts');
-        callAPI('getContactsByClass', { className: selectedClass }).then(students => { if (live()) renderContactCards(students); }).catch(() => {
-          if (!live()) return;
-          document.getElementById('contact-students-container').innerHTML = `<div class="text-center p-12 glass-card rounded-3xl text-red-500 font-bold text-lg shadow">❌ โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</div>`;
-        });
+        loadContacts(selectedClass);
       }
+    }
+    let ctAuth = '';   // รหัสครูที่ใช้เปิดสมุดโทรศัพท์แล้ว (จำเฉพาะตอนเปิดเว็บอยู่) จะได้ไม่ต้องกรอกซ้ำทุกครั้ง
+    async function loadContacts(cls) {
+      const box = document.getElementById('contact-students-container'), live = freshCall('contacts');
+      box.innerHTML = cardSkeletonRows(3, 1);
+      try {
+        let res = await callAPI('getContactsByClass', { className: cls, password: ctAuth || currentTeacherAuth || '' });
+        if (!live()) return;
+        if (Array.isArray(res) && (ctAuth || currentTeacherAuth)) ctAuth = ctAuth || currentTeacherAuth;
+        while (!Array.isArray(res)) {   // ระบบล็อกสมุดโทรศัพท์ไว้: ขอรหัสครูก่อน
+          if (!res || !res.needPassword) { loadFailCard(box, () => loadContacts(cls), res && res.error); return; }
+          const { value: pw } = await askPassword('contactOpen', { confirmButtonText: 'เปิดดู  →' });
+          if (!live()) return;
+          if (!pw) { goHome(true); return; }
+          res = await callAPI('getContactsByClass', { className: cls, password: pw });
+          if (!live()) return;
+          if (Array.isArray(res)) ctAuth = pw;
+          else await MySwal.fire('เปิดไม่ได้', (res && res.error) || 'รหัสผ่านไม่ถูกต้อง', 'error');
+        }
+        renderContactCards(res);
+      } catch (e) { if (live()) loadFailCard(box, () => loadContacts(cls)); }
     }
 
     let ctList = [], ctFilter = 'all', ctEditing = null;
@@ -8528,12 +8579,14 @@ function showClassroomOverview() {
     + '<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">'
     + '<div class="skeleton h-20 rounded-2xl"></div><div class="skeleton h-20 rounded-2xl"></div><div class="skeleton h-20 rounded-2xl"></div><div class="skeleton h-20 rounded-2xl"></div>'
     + '</div></div>';
+  const live = freshCall('classOverview');
   callAPI('getClassroomOverview', {})
     .then(function(res) {
-      if (!res.success) { MySwal.fire('ผิดพลาด', res.message, 'error'); return; }
+      if (!live()) return;
+      if (!res || !res.success) { loadFailCard('overview-container', showClassroomOverview, res && res.message); return; }
       renderClassroomOverview(res);
     })
-    .catch(function(e) { MySwal.fire('ผิดพลาด', e.message, 'error'); });
+    .catch(function() { if (live()) loadFailCard('overview-container', showClassroomOverview); });
 }
 
 function renderClassroomOverview(res) {
